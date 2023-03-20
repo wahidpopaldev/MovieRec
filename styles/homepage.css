@@ -1,0 +1,32 @@
+#poster{
+    margin-top: 20px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    width: 300px;
+}
+
+#rec1info{
+    margin: 1rem;
+}
+
+#title{
+    font-size: 50px;
+}
+
+#score{
+    font-size: 25px;
+}
+
+#photo{
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    height: 200px;
+    width: 240px;
+}
+
+
+/* .column{
+    border: 1px solid black;
+
+} */

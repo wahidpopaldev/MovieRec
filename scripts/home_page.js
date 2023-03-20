@@ -32,39 +32,55 @@ function devideData(index){
     return splitData;
 }
 
-function createFeaturedMovies(index){
-    for(let rec = 1; rec < 6 ; rec++){
-        let movieID = 1;
+function createFeaturedMovies(index, recNumber){
 
-        //movie info
-        $("#rec"+rec+"info").append("<h1 id=\"title\">"+dJSON[movieID].title+"</h1>");
-        $("#rec"+rec+"info").append("<p id=\"info\">"+dJSON[movieID].released+"&emsp;|&emsp;"+dJSON[movieID].rating+"&emsp;|&emsp;"+dJSON[movieID].runtime+"&emsp;|&emsp;"+dJSON[movieID].company+"</p>");
-        $("#rec"+rec+"info").append("<p><strong>Genre:</strong> "+dJSON[movieID].genre+"</P>");
-        $("#rec"+rec+"info").append("<br>");
-        $("#rec"+rec+"info").append("<p>"+dJSON[movieID].description+"</p>");
-        $("#rec"+rec+"info").append("<br>");
-        $("#rec"+rec+"info").append("<p><strong>Director:</strong> "+dJSON[movieID].director+"</p>");
-        $("#rec"+rec+"info").append("<p><strong>Writer:</strong> "+dJSON[movieID].writer+"</p>");
-        $("#rec"+rec+"info").append("<p><strong>Staring:</strong> "+dJSON[movieID].star+"</p>");
-        $("#rec"+rec+"info").append("<br>");
-        $("#rec"+rec+"info").append("<p id=\"score\"><strong>Score: "+dJSON[movieID].score+" / 10</strong>&emsp;<img src=\"images/star.PNG\" width=\"30\"></p>");
+    let recID = "#recommended"+recNumber;
 
-        //poster
-        $("#rec"+rec+"poster").append("<img id=\"poster\" src=\""+dJSON[movieID].poster+"\">");
+    const app = Vue.createApp({
+        data() {
+          return {
+            title: dJSON[index].title,
+            date: dJSON[index].released,
+            rating: dJSON[index].rating,
+            runtime: dJSON[index].runtime,
+            company : dJSON[index].company,
+            genre : dJSON[index].genre,
+            description : dJSON[index].description,
+            director : dJSON[index].director,
+            writer : dJSON[index].writer,
+            star : dJSON[index].star,
+            score : dJSON[index].score,
+            poster : dJSON[index].poster,
+            image1 : dJSON[index].images[0],
+            image2 : dJSON[index].images[1],
+            image3 : dJSON[index].images[2],
+            image4 : dJSON[index].images[3] 
+          }
+        }
+      }).mount(recID)
+}
 
-        //picture gallery
-        for(let i = 0; i < 4; i ++){
-            $("#rec"+rec+"photos").append("<img id=\"photo\" src=\""+dJSON[movieID].images[i]+"\">");
-            if(i == 1){
-                $("#rec"+rec+"photos").append("<br>")
-            }
+function generateFeaturePage(){
+    let generatedNumbers = [];
+
+    while(generatedNumbers.length < 5){
+        let randNum = Math.floor(Math.random() * (9+1));
+        if(generatedNumbers.includes(randNum)){
+        }
+        else{
+            generatedNumbers.push(randNum);
+            console.log(randNum);
         }
     }
+    for(let i = 1; i < 6; i++){
+        createFeaturedMovies(generatedNumbers[i-1], i);
+    }
+
 }
 
 loadMovieDataCSV();
 loadMovieDataJSON();
 
-window.onload = function(){
-    createFeaturedMovies(1);
+window.onload = function(){    
+    generateFeaturePage();
 }

@@ -10,6 +10,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="scripts/home_page.js" defer></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
 </head>
 
@@ -54,63 +55,163 @@
         </p>
     </div>
     
-    <div id="recommended">
+    <div id="recommended1">
         <section class = "hero is-dark">
             <div class="columns">
-                <div class="column is-4" id="rec1info">
+
+                <div class="column is-4 recTextLeft " id="rec1info">
+                    <h1 id="title">{{ title }}</h1>
+                    <p id="info">{{ date }} &emsp;|&emsp; {{ rating }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
+                    <p><strong>Genre:</strong> {{ genre }}</p>
+                    <br>
+                    <p>{{ description }}</p>
+                    <br>
+                    <p><strong>Director:</strong> {{ director }}</p>
+                    <p><strong>Writer:</strong> {{ writer }}</p>
+                    <p><strong>Staring:</strong> {{ star }}</p>
+                    <br>
+                    <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
                 </div>
+
                 <div class="column is-3" id="rec1poster">
+                    <img id="poster" v-bind:src="poster">
                 </div>
+
                 <div class="column" id="rec1photos">
+                    <img id="photo" v-bind:src="image1">
+                    <img id="photo" v-bind:src="image2">
+                    <img id="photo" v-bind:src="image3">
+                    <img id="photo" v-bind:src="image4">
                 </div>
+
         </section>
     </div>
 
-    <div id="recommended">
+    <div id="recommended2">
         <section class = "hero is-dark">
             <div class="columns">
+
                 <div class="column is-3" id="rec2poster">
+                    <img id="poster" v-bind:src="poster">
                 </div>
+
                 <div class="column" id="rec2photos">
+                    <img id="photo" v-bind:src="image1">
+                    <img id="photo" v-bind:src="image2">
+                    <img id="photo" v-bind:src="image3">
+                    <img id="photo" v-bind:src="image4">
                 </div>
-                <div class="column is-4" id="rec2info">
+
+                <div class="column is-4 recTextRight" id="rec2info">
+                    <h1 id="title">{{ title }}</h1>
+                    <p id="info">{{ date }} &emsp;|&emsp; {{ rating }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
+                    <p><strong>Genre:</strong> {{ genre }}</p>
+                    <br>
+                    <p>{{ description }}</p>
+                    <br>
+                    <p><strong>Director:</strong> {{ director }}</p>
+                    <p><strong>Writer:</strong> {{ writer }}</p>
+                    <p><strong>Staring:</strong> {{ star }}</p>
+                    <br>
+                    <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
                 </div>
+
         </section>
     </div>
 
-    <div id="recommended">
+    <div id="recommended3">
         <section class = "hero is-dark">
             <div class="columns">
-                <div class="column is-4" id="rec3info">
+
+                <div class="column is-4 recTextLeft" id="rec3info">
+                    <h1 id="title">{{ title }}</h1>
+                    <p id="info">{{ date }} &emsp;|&emsp; {{ rating }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
+                    <p><strong>Genre:</strong> {{ genre }}</p>
+                    <br>
+                    <p>{{ description }}</p>
+                    <br>
+                    <p><strong>Director:</strong> {{ director }}</p>
+                    <p><strong>Writer:</strong> {{ writer }}</p>
+                    <p><strong>Staring:</strong> {{ star }}</p>
+                    <br>
+                    <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
                 </div>
+
                 <div class="column is-3" id="rec3poster">
+                    <img id="poster" v-bind:src="poster">
                 </div>
+
                 <div class="column" id="rec3photos">
+                    <img id="photo" v-bind:src="image1">
+                    <img id="photo" v-bind:src="image2">
+                    <img id="photo" v-bind:src="image3">
+                    <img id="photo" v-bind:src="image4">
                 </div>
+
         </section>
     </div>
 
-    <div id="recommended">
+    <div id="recommended4">
         <section class = "hero is-dark">
             <div class="columns">
+
                 <div class="column is-3" id="rec4poster">
+                    <img id="poster" v-bind:src="poster">
                 </div>
+
                 <div class="column" id="rec4photos">
+                    <img id="photo" v-bind:src="image1">
+                    <img id="photo" v-bind:src="image2">
+                    <img id="photo" v-bind:src="image3">
+                    <img id="photo" v-bind:src="image4">
                 </div>
-                <div class="column is-4" id="rec4info">
+
+                <div class="column is-4 recTextRight" id="rec4info">
+                    <h1 id="title">{{ title }}</h1>
+                    <p id="info">{{ date }} &emsp;|&emsp; {{ rating }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
+                    <p><strong>Genre:</strong> {{ genre }}</p>
+                    <br>
+                    <p>{{ description }}</p>
+                    <br>
+                    <p><strong>Director:</strong> {{ director }}</p>
+                    <p><strong>Writer:</strong> {{ writer }}</p>
+                    <p><strong>Staring:</strong> {{ star }}</p>
+                    <br>
+                    <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
                 </div>
+
         </section>
     </div>
 
-    <div id="recommended">
+    <div id="recommended5">
         <section class = "hero is-dark">
             <div class="columns">
-                <div class="column is-4" id="rec5info">
+
+                <div class="column is-4 recTextLeft" id="rec5info">
+                    <h1 id="title">{{ title }}</h1>
+                    <p id="info">{{ date }} &emsp;|&emsp; {{ rating }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
+                    <p><strong>Genre:</strong> {{ genre }}</p>
+                    <br>
+                    <p>{{ description }}</p>
+                    <br>
+                    <p><strong>Director:</strong> {{ director }}</p>
+                    <p><strong>Writer:</strong> {{ writer }}</p>
+                    <p><strong>Staring:</strong> {{ star }}</p>
+                    <br>
+                    <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
                 </div>
+
                 <div class="column is-3" id="rec5poster">
+                    <img id="poster" v-bind:src="poster">
                 </div>
+
                 <div class="column" id="rec5photos">
+                    <img id="photo" v-bind:src="image1">
+                    <img id="photo" v-bind:src="image2">
+                    <img id="photo" v-bind:src="image3">
+                    <img id="photo" v-bind:src="image4">
                 </div>
+
         </section>
     </div>
 

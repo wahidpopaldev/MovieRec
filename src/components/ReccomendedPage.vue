@@ -30,7 +30,7 @@
     </section>
   </div>
   <div v-else>
-      <section class = "hero is-link">
+      <section class = "hero">
         <div class="columns">
             <div class="column is-3" id="rec2poster">
                 <img id="poster" v-bind:src="poster">
@@ -102,11 +102,9 @@
         image3 : "",
         image4 : "",
         movieID : reccomended[this.id].id,
-        right: true,
       }
     }, 
     async mounted(){
-      console.log(this.left)
       //Get Overall Data from the API
       const res = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"?api_key=b9dfda1d995db256a3b3ae948d044866");
       const movieInfo = await res.json();
@@ -162,6 +160,9 @@
       this.image2 = "https://image.tmdb.org/t/p/original/"+images.backdrops[reccomended[this.id].pictures[1]].file_path;
       this.image3 = "https://image.tmdb.org/t/p/original/"+images.backdrops[reccomended[this.id].pictures[2]].file_path;
       this.image4 = "https://image.tmdb.org/t/p/original/"+images.backdrops[reccomended[this.id].pictures[3]].file_path;
+    },
+    method: {
+
     }
 
   }
@@ -178,11 +179,12 @@
   }
 
   .recTextLeft{
+    padding-left: 30px;
     margin: 1rem;
   }
 
   .recTextRight{
-      margin: 1rem;
+    margin: 1rem;
   }
 
   #title{

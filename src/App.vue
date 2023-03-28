@@ -43,10 +43,12 @@
   <ReccomendedPage v-bind:id="rec3" v-bind:left="true"/>
   <ReccomendedPage v-bind:id="rec4" v-bind:left="false"/>
   <ReccomendedPage v-bind:id="rec5" v-bind:left="true"/>
+  <!-- <MoviePage id="1892"/> -->
 </template>
 
 <script>
   import ReccomendedPage from './components/ReccomendedPage.vue'
+  import MoviePage from './components/MoviePage.vue'
 
   let generatedNumbers = [];
 
@@ -54,14 +56,14 @@
     let randNum = Math.floor(Math.random() * (9+1));
     if(!generatedNumbers.includes(randNum)){
       generatedNumbers.push(randNum);
-      //console.log(randNum);
     }
   }
     
   export default {
     name: 'App',
     components: {
-      ReccomendedPage
+      ReccomendedPage,
+      MoviePage
     },
     data(){
       return{

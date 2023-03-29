@@ -13,7 +13,21 @@
               <p><strong>Writer:</strong> {{ writer }}</p>
               <p><strong>Staring:</strong> {{ star }}</p>
               <br>
-              <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
+
+              <div class="field is-horizontal" id="ratebars">
+                    <div class="field-label">
+                        <label><strong>Score</strong></label>
+                    </div>
+                    <div class="field-body">
+                        <div class="field">
+                          <svg height="35" width="400">
+                            <rect y="0" v-bind:width="score/10*400" height="35" fill="green"/>
+                            <text y="25" x ="10" fill="white">{{ score }}</text>
+                          </svg>
+                        </div>
+                    </div>
+                </div> 
+
           </div>
 
           <div class="column is-3" id="rec1poster">
@@ -43,7 +57,7 @@
                 <img id="photo" v-bind:src="image4">
             </div>
 
-            <div class="column is-4 recTextRight" id="rec2info">
+            <div class="column  recTextRight" id="rec2info">
                 <h1 id="title">{{ title }}</h1>
                 <p id="info">{{ date }} &emsp;|&emsp; {{ language }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
                 <p><strong>Genre:</strong> {{ genre }}</p>
@@ -54,8 +68,22 @@
                 <p><strong>Writer:</strong> {{ writer }}</p>
                 <p><strong>Staring:</strong> {{ star }}</p>
                 <br>
-                <p id="score"><strong>Score: {{ score }} / 10</strong>&emsp;<img src="images/star.PNG" width="30"></p>
+                
+                <div class="field is-horizontal" id="ratebars2">
+                    <div class="field-label">
+                        <label><strong>Score:</strong></label>
+                    </div>
+                    <div class="field-body">
+                        <div class="field">
+                          <svg height="35" width="400">
+                            <rect v-bind:width="score/10*400" height="35" fill="green"/>
+                            <text y="25" x ="10" fill="white">{{ score }}</text>
+                          </svg>
+                        </div>
+                    </div>
+                </div> 
             </div>
+
         </div>
       </section>
   </div>
@@ -162,7 +190,9 @@
       this.image4 = "https://image.tmdb.org/t/p/original/"+images.backdrops[reccomended[this.id].pictures[3]].file_path;
     },
     method: {
-
+      round(value){
+        return Math.round(value *10) /10;
+      }
     }
 
   }
@@ -201,5 +231,13 @@
       margin-bottom: 10px;
       height: 200px;
       width: 240px;
+  }
+
+  #ratebars{
+    margin-left: -40px;
+  }
+
+  #ratebars2{
+    margin-left: -50px;
   }
 </style>

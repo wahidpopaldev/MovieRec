@@ -4,7 +4,7 @@
       <nav class="navbar is-dark">
           <div class="navbar-brand">
               <a class="navbar-item">
-                  <img class="logo" src="images/logo.gif" alt="site logo" width="50" >
+                  <img class="logo" src="logo.png" alt="site logo" width="50" @click="pageMode = 'Home'">
               </a>
           </div>
 
@@ -20,7 +20,8 @@
       </nav>
   </header>
 
-  <section class="hero is-info">
+  <div v-if="pageMode == `Home`">
+    <section class="hero is-info">
     <div class="hero-body">
         <p class="title">
         MovieRec.com
@@ -30,13 +31,15 @@
         </p>
     </div>
   </section>
-
-  <ReccomendedPage v-bind:id="rec1" v-bind:left="true"/>
-  <ReccomendedPage v-bind:id="rec2" v-bind:left="false"/>
-  <ReccomendedPage v-bind:id="rec3" v-bind:left="true"/>
-  <ReccomendedPage v-bind:id="rec4" v-bind:left="false"/>
-  <ReccomendedPage v-bind:id="rec5" v-bind:left="true"/>
-  <MoviePage id="1892"/>
+    <ReccomendedPage v-bind:id="rec1" v-bind:left="true" v-on:selected="toMoviePage"/>
+    <ReccomendedPage v-bind:id="rec2" v-bind:left="false" v-on:selected="toMoviePage"/>
+    <ReccomendedPage v-bind:id="rec3" v-bind:left="true" v-on:selected="toMoviePage"/>
+    <ReccomendedPage v-bind:id="rec4" v-bind:left="false" v-on:selected="toMoviePage"/>
+    <ReccomendedPage v-bind:id="rec5" v-bind:left="true" v-on:selected="toMoviePage"/>
+  </div>
+  <div v-if="pageMode == `MoviePage`">
+    <MoviePage v-bind:id="id"/>
+  </div>
 </template>
 
 <script>
@@ -64,7 +67,16 @@
         rec2: generatedNumbers[1],
         rec3: generatedNumbers[2],
         rec4: generatedNumbers[3],
-        rec5: generatedNumbers[4]
+        rec5: generatedNumbers[4],
+        id : "1892",
+        pageMode: "Home"
+      }
+    },
+    methods: {
+      toMoviePage(movieID) {
+        console.log("test");
+        this.id = movieID;
+        this.pageMode = "MoviePage";
       }
     }
   }

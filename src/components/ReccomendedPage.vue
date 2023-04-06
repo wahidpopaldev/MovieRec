@@ -3,7 +3,7 @@
     <section class = "hero is-dark">
         <div class="columns">
           <div class="column is-4 recTextLeft " id="rec1info">
-              <h1 id="title">{{ title }}</h1>
+              <h1 id="title" v-on:dblclick="moreInfo()">{{ title }}</h1>
               <p id="info">{{ date }} &emsp;|&emsp; {{ language }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
               <p><strong>Genre:</strong> {{ genre }}</p>
               <br>
@@ -31,7 +31,7 @@
           </div>
 
           <div class="column is-3" id="rec1poster">
-              <img id="poster" v-bind:src="poster">
+              <img id="poster" v-bind:src="poster" v-on:dblclick="moreInfo()">
           </div>
 
           <div class="column" id="rec1photos">
@@ -47,7 +47,7 @@
       <section class = "hero">
         <div class="columns">
             <div class="column is-3" id="rec2poster">
-                <img id="poster" v-bind:src="poster">
+                <img id="poster" v-bind:src="poster" v-on:dblclick="moreInfo()">
             </div>
 
             <div class="column" id="rec2photos">
@@ -58,7 +58,7 @@
             </div>
 
             <div class="column  recTextRight" id="rec2info">
-                <h1 id="title">{{ title }}</h1>
+                <h1 id="title" v-on:dblclick="moreInfo()">{{ title }}</h1>
                 <p id="info">{{ date }} &emsp;|&emsp; {{ language }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
                 <p><strong>Genre:</strong> {{ genre }}</p>
                 <br>
@@ -108,7 +108,7 @@
     
     name: 'ReccomendedPage',
     props: {
-      id: String,
+      id: Number,
       left: Boolean
     },
     data() {
@@ -189,9 +189,13 @@
       this.image3 = "https://image.tmdb.org/t/p/original/"+images.backdrops[reccomended[this.id].pictures[2]].file_path;
       this.image4 = "https://image.tmdb.org/t/p/original/"+images.backdrops[reccomended[this.id].pictures[3]].file_path;
     },
-    method: {
+    methods: {
       round(value){
         return Math.round(value *10) /10;
+      },
+      moreInfo(){
+        console.log(this.movieID);
+        this.$emit("selected", this.movieID);
       }
     }
 
@@ -218,19 +222,23 @@
   }
 
   #title{
-      font-size: 50px;
+    font-size: 50px;
   }
 
   #score{
-      font-size: 25px;
+    font-size: 25px;
   }
 
   #photo{
-      margin-top: 20px;
-      margin-right: 20px;
-      margin-bottom: 10px;
-      height: 200px;
-      width: 240px;
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    height: 200px;
+    width: 240px;
+  }
+
+  #title:hover{
+    color: lightblue;
   }
 
   #ratebars{

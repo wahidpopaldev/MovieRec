@@ -13,6 +13,8 @@
               <div class="navbar-start">
                   <a class="navbar-item" href="sudoku.html">Profile Page</a>
                   <a class="navbar-item" href="high_scores.html">Most Popular</a>
+                  <a class="navbar-item" href="high_scores.html"  @click="pageMode = 'RatingPage'">RatingsPage</a>
+
               </div>
 
           </div>
@@ -40,11 +42,16 @@
   <div v-if="pageMode == `MoviePage`">
     <MoviePage v-bind:id="id"/>
   </div>
+  <div v-if="pageMode == `RatingPage`">
+    <RatingPage/>
+  </div>
 </template>
 
 <script>
   import ReccomendedPage from './components/ReccomendedPage.vue'
   import MoviePage from './components/MoviePage.vue'
+  import RatingPage from './components/RatingsPage.vue'
+
 
   let generatedNumbers = [];
 
@@ -59,7 +66,8 @@
     name: 'App',
     components: {
       ReccomendedPage,
-      MoviePage
+      MoviePage,
+      RatingPage,
     },
     data(){
       return{
@@ -70,6 +78,7 @@
         rec5: generatedNumbers[4],
         id : "1892",
         pageMode: "Home"
+        
       }
     },
     methods: {

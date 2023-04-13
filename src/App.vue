@@ -13,7 +13,7 @@
               <div class="navbar-start">
                   <a class="navbar-item" href="sudoku.html">Profile Page</a>
                   <a class="navbar-item" href="high_scores.html">Most Popular</a>
-                  <a class="navbar-item" href="high_scores.html"  @click="pageMode = 'RatingPage'">RatingsPage</a>
+                  <a class="navbar-item" @click="pageMode = 'RatingPage'">RatingsPage</a>
 
               </div>
 

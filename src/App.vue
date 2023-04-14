@@ -52,6 +52,8 @@
   import MoviePage from './components/MoviePage.vue'
   import RatingPage from './components/RatingsPage.vue'
 
+  import $ from 'jquery';
+  console.log($("div")[0]);
 
   let generatedNumbers = [];
 

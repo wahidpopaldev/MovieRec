@@ -121,6 +121,8 @@
 </template>
 
 <script>
+  import $ from 'jquery';
+  console.log($("title")[0]);
 
   export default {
     

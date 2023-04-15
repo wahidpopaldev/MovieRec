@@ -88,9 +88,19 @@
         console.log("test");
         this.id = movieID;
         this.pageMode = "MoviePage";
+      },
+      //flip to the ratings page(in this case is the cast page)
+      
+    },
+      toRatingsPage(){
+        console.log;
+        
+        this.pageMode = "RatingPage";
+        
+
       }
-    }
   }
+  
 </script>
 
 <style>

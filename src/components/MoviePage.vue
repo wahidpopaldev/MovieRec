@@ -62,7 +62,7 @@
             <div class="columns">
 
               <div class="column is-4 devider">
-                <img id="actorpicture" v-bind:src="cast.picture">
+                <img id="actorpicture" v-bind:src="cast.picture" v-on:dblclick="personInfo()">
               </div>
 
               <div class="column is-half">
@@ -118,9 +118,13 @@
       </div>
     </section>
   </section>
+  <div v-if="pageMode == `RatingPage`">
+    <RatingPage/>
+  </div>
 </template>
 
 <script>
+  // import RatingPage from './RatingsPage.vue';
   import $ from 'jquery';
   console.log($("title")[0]);
 
@@ -151,9 +155,11 @@
         language: "", 
         castList: [],
         crewList: [],
-        reccomandationList: []
+        reccomandationList: [],
+        pageMode:"Home"
       }
-    }, 
+    },
+    
     async mounted(){
       //Get Overall Data from the API
       const res = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"?api_key=b9dfda1d995db256a3b3ae948d044866");
@@ -249,7 +255,7 @@
         const castCrew = await res2.json();
         this.castList = [];
         this.crewList = [];
-
+      
         for(let i = 0; i < 10; i++){
           this.castList.push({name: castCrew.cast[i].name, character: castCrew.cast[i].character, picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
         }
@@ -282,7 +288,16 @@
       },
       round(value){
         return Math.round(value *10) /10;
-      }
+      },
+
+      personInfo(){
+        
+        console.log(this.castList);
+        this.$emit("selected", this.castList);
+        this.pageMode = "RatingPage";
+      },
+      
+     
     }
   }
 </script>

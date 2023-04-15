@@ -17,6 +17,12 @@
             </div>
         </div>
         <input class="input" ID="biography" type="text" readOnly>
+        <button @click="pageMode = 'MoviePage'">
+          <div v-if="pageMode == `MoviePage`">
+    <MoviePage v-bind:id="id"/>
+  </div>
+
+        </button>
   </template>
 
 <script>
@@ -29,8 +35,9 @@ $(document).ready( function () {
 
     let biography1 = $('#biography')
     biography1.attr("value", data.biography);
-    console.log(biography1);
-
+    console.log(data.biography);
+ 
+      
   })//end of n
 
 });//end of document ready
@@ -39,6 +46,7 @@ $(document).ready( function () {
   name: "RatingsPage"
 
  }
+ 
 
 </script>
 

@@ -38,6 +38,7 @@
     <ReccomendedPage v-bind:id="rec3" v-bind:left="true" v-on:selected="toMoviePage"/>
     <ReccomendedPage v-bind:id="rec4" v-bind:left="false" v-on:selected="toMoviePage"/>
     <ReccomendedPage v-bind:id="rec5" v-bind:left="true" v-on:selected="toMoviePage"/>
+    <RatingPage v-on:selected="toRatingsPage"/>
   </div>
   <div v-if="pageMode == `MoviePage`">
     <MoviePage v-bind:id="id"/>
@@ -89,7 +90,7 @@
         this.id = movieID;
         this.pageMode = "MoviePage";
       },
-      //flip to the ratings page(in this case is the cast page)
+      //flip to the ratings page(in this case is the cast pa
       
     },
       toRatingsPage(){

@@ -294,7 +294,7 @@
         
         console.log(this.castList);
         this.$emit("selected", this.castList);
-        this.pageMode = "RatingPage";
+        // this.pageMode = "RatingPage";
       },
       
      

@@ -291,10 +291,8 @@
       },
 
       personInfo(){
-        
-        console.log(this.castList);
-        this.$emit("selected", this.castList);
-        // this.pageMode = "RatingPage";
+        console.log("test");
+        this.$emit("selected");
       },
       
      

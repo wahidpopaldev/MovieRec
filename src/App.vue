@@ -43,7 +43,7 @@
     <MoviePage v-bind:id="id" v-on:selected="toRatingsPage"/>
   </div>
   <div v-if="pageMode == `RatingPage`">
-    <RatingPage/>
+    <RatingPage v-bind:id="id"/>
   </div>
 </template>
 
@@ -89,7 +89,10 @@
         this.id = movieID;
         this.pageMode = "MoviePage";
       },
-      toRatingsPage(){
+      toRatingsPage(personID){
+        this.id = personID;
+        console.log("below is the person ID");
+        console.log(personID);
         //console.log(castList);
         this.pageMode = "RatingPage";
 

@@ -4,7 +4,7 @@
       </section>
     </section>
     <p>Information on the personnel</p>
-    <div class="field">
+    <!-- <div class="field">
             <label class="label">Movie List</label>
             <div class="control">
                 <input class="input" type="text" >
@@ -15,38 +15,96 @@
             <div class="control">
                 <input class="input" type="text" >
             </div>
-        </div>
-        <input class="input" ID="biography" type="text" readOnly>
-        <button @click="pageMode = 'MoviePage'">
+        </div> -->
+        <!-- <input class="input" ID="biography" type="text" readOnly> -->
+        <div class="column is-3">
+                  <img v-bind:src="profile_path">
+              </div>
+        <p><strong>Name: </strong>{{ name }}</p>
+        <p><strong>Biography: </strong>{{ biography }}</p>
+        <p><strong>Birthday: </strong>{{ birthday }}</p>
+        <p><strong>Birthplace: </strong>{{ place_of_birth }}</p>
+       
           <div v-if="pageMode == `MoviePage`">
     <MoviePage v-bind:id="id"/>
   </div>
 
-        </button>
+     
   </template>
 
 <script>
-import $ from 'jquery';
-$(document).ready( function () {
-  fetch("https://api.themoviedb.org/3/person/"+287+"?api_key=b9dfda1d995db256a3b3ae948d044866")
-  .then(res => res.json())
-    .then(function (data) {
-    console.log(data)
+// import $ from 'jquery';
+// $(document).ready( function () {
+//   fetch("https://api.themoviedb.org/3/person/"+287+"?api_key=b9dfda1d995db256a3b3ae948d044866")
+//   .then(res => res.json())
+//     .then(function (data) {
+//     console.log(data)
 
-    let biography1 = $('#biography')
-    biography1.attr("value", data.biography);
-    console.log(data.biography);
+//     let biography1 = $('#biography')
+//     biography1.attr("value", data.biography);
+//     console.log(data.biography);
  
       
-  })//end of n
+//   })//end of n
 
-});//end of document ready
+// });//end of document ready
 
  export default {
-  name: "RatingsPage"
+  name: "RatingsPage",
+  props: {
+      id: String
+    },
+  data(){
+    return{
+    personID: this.id,
+    biography: "",
+    birthday: "",
+    name: "",
+    place_of_birth: "",
+    profile_path: "",
+    
 
- }
+
+    }
+  },
+  async mounted(){
+    console.log(this.personID)
+    const res = await fetch("https://api.themoviedb.org/3/person/"+this.personID+"?api_key=b9dfda1d995db256a3b3ae948d044866")
+    const personInfo = await res.json();
+    this.biography = personInfo.biography;
+    this.birthday= personInfo.birthday;
+    this.name= personInfo.name;
+    this.place_of_birth = personInfo.place_of_birth;
+    this.profile_path = "https://image.tmdb.org/t/p/original/" + personInfo.profile_path
+    console.log(personInfo)
+
+  
+  
+  
+  
+
+ }//end async fetch
+
+
  
+ }
+ //  $(document).ready( function () {
+  
+//   console.log("isworking for rating");
+//   console.log(this.id);
+//   console.log(this.personID);
+//   fetch("https://api.themoviedb.org/3/person/"+this.personID+"?api_key=b9dfda1d995db256a3b3ae948d044866")
+//   .then(res => res.json())
+//     .then(function (data) {
+//     console.log(data)
 
+//     let biography1 = $('#biography')
+//     biography1.attr("value", data.biography);
+//     console.log(data.biography);
+ 
+      
+//   })//end of n
+
+// });//
 </script>
 

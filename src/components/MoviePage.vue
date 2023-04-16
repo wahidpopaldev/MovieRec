@@ -292,9 +292,9 @@
       },
 
       personInfo(){
-       console.log(this.castList);
+       console.log(this.castList[0].id);
         console.log("test");
-        this.$emit("selected");
+        this.$emit("selected",this.castList[0].id);
       },
       
      

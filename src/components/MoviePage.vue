@@ -192,7 +192,7 @@
       const castCrew = await res2.json();
 
       for(let i = 0; i < 10; i++){
-        this.castList.push({name: castCrew.cast[i].name, character: castCrew.cast[i].character,id: castCrew.cast[i].id ,picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
+        this.castList.push({spot: i,name: castCrew.cast[i].name, character: castCrew.cast[i].character,id: castCrew.cast[i].id ,picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
       }
 
       let previousName = "";
@@ -292,9 +292,12 @@
       },
 
       personInfo(){
-       console.log(this.castList[0].id);
+        if (this.castList[0].picture){
+       console.log(this.castList);
         console.log("test");
         this.$emit("selected",this.castList[0].id);
+        }
+        
       },
       
      

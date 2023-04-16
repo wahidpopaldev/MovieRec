@@ -3,7 +3,7 @@
       <section class = "hero is-dark">
       </section>
     </section>
-    <p>Look up movies to add to your movie List!!</p>
+    <p>Information on the personnel</p>
     <div class="field">
             <label class="label">Movie List</label>
             <div class="control">

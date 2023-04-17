@@ -62,7 +62,7 @@
             <div class="columns">
 
               <div class="column is-4 devider">
-                <img id="actorpicture" v-bind:src="cast.picture" v-on:dblclick="personInfo()">
+                <img id="actorpicture" v-bind:src="cast.picture" v-on:dblclick="personInfo(cast.spot)">
               </div>
 
               <div class="column is-half">
@@ -291,12 +291,11 @@
         return Math.round(value *10) /10;
       },
 
-      personInfo(){
-        if (this.castList[0].picture){
+      personInfo(i){
        console.log(this.castList);
         console.log("test");
-        this.$emit("selected",this.castList[0].id);
-        }
+        this.$emit("selected",this.castList[i].id);
+      
         
       },
       

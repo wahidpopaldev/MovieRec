@@ -81,7 +81,7 @@
             <div class="columns">
 
               <div class="column is-4">
-                  <img id="actorpicture" v-bind:src="crew.picture" v-on:dblclick="personInfoCrew(crew.spot)">
+                  <img id="actorpicture" v-bind:src="crew.picture" v-on:dblclick="personInfoCrew(crew.id)">
               </div>
 
               <div class="column is-half">
@@ -320,7 +320,7 @@
       personInfoCrew(i){
        console.log(i);
         console.log("test");
-        this.$emit("selected",this.crewList[i].id);
+        this.$emit("selected",i);
       
         
       },

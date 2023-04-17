@@ -81,7 +81,7 @@
             <div class="columns">
 
               <div class="column is-4">
-                  <img id="actorpicture" v-bind:src="crew.picture">
+                  <img id="actorpicture" v-bind:src="crew.picture" v-on:dblclick="personInfoCrew(crew.spot)">
               </div>
 
               <div class="column is-half">
@@ -195,21 +195,29 @@
         this.castList.push({spot: i,name: castCrew.cast[i].name, character: castCrew.cast[i].character,id: castCrew.cast[i].id ,picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
       }
 
+      // let index = 0;
+      //   for(let i = 0; i < 10; i++){
+      //     this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+      //     index++;
+
+      //   }
       let previousName = "";
       let index = 0;
+    
       while(this.crewList.length != 10){
         if(previousName === castCrew.crew[index].name){
           this.crewList[this.crewList.length-1].job += ", "+castCrew.crew[index].job;
         }
         else{
           if(castCrew.crew[index].profile_path == null){
-            this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+            this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
           }
           else{
-            this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://image.tmdb.org/t/p/original/"+ castCrew.crew[index].profile_path});
+            this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://image.tmdb.org/t/p/original/"+ castCrew.crew[index].profile_path});
           }
         }
         previousName = castCrew.crew[index].name;
+        
         index++;
       }
 
@@ -257,21 +265,32 @@
         this.crewList = [];
       
         for(let i = 0; i < 10; i++){
-          this.castList.push({name: castCrew.cast[i].name, character: castCrew.cast[i].character, picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
+          // this.castList.push({name: castCrew.cast[i].name, character: castCrew.cast[i].character, picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
+          this.castList.push({spot: i,name: castCrew.cast[i].name, character: castCrew.cast[i].character,id: castCrew.cast[i].id ,picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
+
         }
 
         let previousName = "";
         let index = 0;
+        // for(let i = 0; i < 10; i++){
+        //   this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+        //   index++;
+
+        // }
         while(this.crewList.length != 10){
           if(previousName === castCrew.crew[index].name){
             this.crewList[this.crewList.length-1].job += ", "+castCrew.crew[index].job;
           }
           else{
             if(castCrew.crew[index].profile_path == null){
-              this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+              // this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+              this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+
             }
             else{
-              this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://image.tmdb.org/t/p/original/"+ castCrew.crew[index].profile_path});
+              // this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://image.tmdb.org/t/p/original/"+ castCrew.crew[index].profile_path});
+              this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
+
             }
           }
           previousName = castCrew.crew[index].name;
@@ -295,6 +314,13 @@
        console.log(this.castList);
         console.log("test");
         this.$emit("selected",this.castList[i].id);
+      
+        
+      },
+      personInfoCrew(i){
+       console.log(i);
+        console.log("test");
+        this.$emit("selected",this.crewList[i].id);
       
         
       },

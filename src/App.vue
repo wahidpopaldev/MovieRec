@@ -13,7 +13,10 @@
               <div class="navbar-start">
                   <a class="navbar-item" href="sudoku.html">Profile Page</a>
                   <a class="navbar-item" href="high_scores.html">Most Popular</a>
-                  <a class="navbar-item" @click="pageMode = 'RatingPage'">RatingsPage</a>
+                  <a class="navbar-item" @click="pageMode = 'RatingPage'">People</a>
+                  <a class="navbar-item" @click="pageMode = 'PopularPage'">Popular Movies Page</a>
+                  <a class="navbar-item" @click="pageMode = 'Review'">Reviews</a>
+                  <a class="navbar-item" @click="pageMode = 'Search'">Search</a>
 
               </div>
 
@@ -45,13 +48,24 @@
   <div v-if="pageMode == `RatingPage`">
     <RatingPage v-bind:id="id"/>
   </div>
+  <div v-if="pageMode == `PopularPage`">
+    <PopularPage v-bind:id="id"/>
+  </div>
+  <div v-if="pageMode == `Review`">
+    <Review v-bind:id="id"/>
+  </div>
+  <div v-if="pageMode == `Search`">
+    <Search v-bind:id="id"/>
+  </div>
 </template>
 
 <script>
   import ReccomendedPage from './components/ReccomendedPage.vue'
   import MoviePage from './components/MoviePage.vue'
   import RatingPage from './components/RatingsPage.vue'
-
+  import PopularPage from './components/PopularPage.vue'
+  import Review from './components/Review.vue'
+  import Search from './components/Search.vue'
   import $ from 'jquery';
   console.log($("div")[0]);
 
@@ -70,6 +84,9 @@
       ReccomendedPage,
       MoviePage,
       RatingPage,
+      PopularPage,
+      Review,
+      Search,
     },
     data(){
       return{

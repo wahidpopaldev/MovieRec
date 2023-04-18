@@ -4,7 +4,7 @@
       <nav class="navbar is-dark">
           <div class="navbar-brand">
               <a class="navbar-item">
-                  <img class="logo" src="home.png" alt="site logo" width="50" @click="pageMode = 'Home'">
+                  <img class="logo" src="home.png" alt="site logo" height="50" width="50" @click="pageMode = 'Home'">
               </a>
           </div>
 

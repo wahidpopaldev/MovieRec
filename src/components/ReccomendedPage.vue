@@ -50,14 +50,14 @@
                 <img id="recposter" v-bind:src="poster" v-on:dblclick="moreInfo()">
             </div>
 
-            <div class="column" id="rec2photos">
+            <div class="column is-5" id="rec2photos">
                 <img id="photo" v-bind:src="image1">
                 <img id="photo" v-bind:src="image2">
                 <img id="photo" v-bind:src="image3">
                 <img id="photo" v-bind:src="image4">
             </div>
 
-            <div class="column  recTextRight" id="rec2info">
+            <div class="column  is-4 recTextRight" id="rec2info">
                 <h1 id="title" v-on:dblclick="moreInfo()">{{ title }}</h1>
                 <p id="info">{{ date }} &emsp;|&emsp; {{ language }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
                 <p><strong>Genre:</strong> {{ genre }}</p>
@@ -253,4 +253,7 @@
     border: 1px solid white;
   }
 
+  #rec2photos{
+    width: 550px;
+  }
 </style>

@@ -11,8 +11,7 @@
           <div class="navbar-menu is-dark" id="nav-links">
               
               <div class="navbar-start">
-                  <a class="navbar-item" href="sudoku.html">Profile Page</a>
-                  <a class="navbar-item" href="high_scores.html">Most Popular</a>
+                  <a class="navbar-item" @click="pageMode = 'NowPlaying'">Now Playing</a>
                   <!-- <a class="navbar-item" @click="pageMode = 'RatingPage'">People</a> -->
                   <a class="navbar-item" @click="pageMode = 'PopularPage'">Popular Movies Page</a>
                   <a class="navbar-item" @click="pageMode = 'Review'">Reviews</a>
@@ -57,6 +56,9 @@
   <div v-if="pageMode == `Search`">
     <Search v-bind:id="id"/>
   </div>
+  <div v-if="pageMode == `NowPlaying`">
+    <InTheatres v-on:selected="toMoviePage"/>
+  </div>
 </template>
 
 <script>
@@ -66,8 +68,7 @@
   import PopularPage from './components/PopularPage.vue'
   import Review from './components/Review.vue'
   import Search from './components/Search.vue'
-  import $ from 'jquery';
-  console.log($("div")[0]);
+  import InTheatres from './components/NowPlaying.vue'
 
   let generatedNumbers = [];
 
@@ -87,6 +88,7 @@
       PopularPage,
       Review,
       Search,
+      InTheatres,
     },
     data(){
       return{
@@ -103,6 +105,7 @@
     methods: {
       toMoviePage(movieID) {
         console.log("test");
+
         this.id = movieID;
         this.pageMode = "MoviePage";
       },
@@ -110,7 +113,6 @@
         this.id = personID;
         console.log("below is the person ID");
         console.log(personID);
-        //console.log(castList);
         this.pageMode = "RatingPage";
 
       }

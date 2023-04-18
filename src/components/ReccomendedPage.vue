@@ -31,7 +31,7 @@
           </div>
 
           <div class="column is-3" id="rec1poster">
-              <img id="poster" v-bind:src="poster" v-on:dblclick="moreInfo()">
+              <img id="recposter" v-bind:src="poster" v-on:dblclick="moreInfo()">
           </div>
 
           <div class="column" id="rec1photos">
@@ -47,7 +47,7 @@
       <section class = "hero">
         <div class="columns">
             <div class="column is-3" id="rec2poster">
-                <img id="poster" v-bind:src="poster" v-on:dblclick="moreInfo()">
+                <img id="recposter" v-bind:src="poster" v-on:dblclick="moreInfo()">
             </div>
 
             <div class="column" id="rec2photos">
@@ -204,7 +204,7 @@
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style >
-  #poster{
+  #recposter{
       margin-top: 20px;
       margin-left: 20px;
       margin-bottom: 20px;
@@ -248,4 +248,9 @@
   #ratebars2{
     margin-left: -50px;
   }
+
+  #recposter:hover{
+    border: 1px solid white;
+  }
+
 </style>

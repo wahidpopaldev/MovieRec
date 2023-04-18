@@ -100,7 +100,7 @@
             <div class="columns">
 
               <div class="column is-4">
-                <img v-bind:src="reccomendation.poster" v-on:dblclick="changeMoviePage(reccomendation.id)">
+                <img id="MoviePageRecPoster" v-bind:src="reccomendation.poster" v-on:dblclick="changeMoviePage(reccomendation.id)">
               </div>
 
               <div class="column is-half">
@@ -303,7 +303,7 @@
         this.reccomandationList = [];
 
         for(let i = 0; i < 4; i++){
-          this.reccomandationList.push({name: reccomendations.results[i].original_title, score: reccomendations.results[0].vote_average, poster: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].poster_path, backdrop: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].backdrop_path, description : reccomendations.results[i].overview, id: reccomendations.results[i].id});
+          this.reccomandationList.push({name: reccomendations.results[i].original_title, score: reccomendations.results[0].vote_average, poster: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].poster_path, backdrop: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].backdrop_path, description : reccomendations.results[i].overview, id: reccomendations.results[i].id, popularity : reccomendations.results[i].popularity});
         }
       },
       round(value){
@@ -391,4 +391,11 @@
   margin-left: -10px;
 }
 
+#actorpicture:hover{
+  border: 1px solid white;
+}
+
+#MoviePageRecPoster:hover{
+  border: 4px solid white;
+}
 </style>

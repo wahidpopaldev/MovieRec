@@ -48,7 +48,7 @@
     <RatingPage v-bind:id="id"/>
   </div>
   <div v-if="pageMode == `PopularPage`">
-    <PopularPage v-bind:id="id"/>
+    <PopularPage  v-on:selected="toMoviePage"/>
   </div>
   <div v-if="pageMode == `Review`">
     <Review v-bind:id="id"/>

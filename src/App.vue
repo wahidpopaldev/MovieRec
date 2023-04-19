@@ -28,6 +28,7 @@
           <a class="navbar-item" @click="pageMode = 'Review'">Reviews</a>
           <a class="navbar-item" @click="pageMode = 'Search'">Search</a>
           <a class="navbar-item" @click="pageMode = 'SortPage'">Sort Page</a>
+          <a class="navbar-item" @click="pageMode = 'ProfilePage'">My Profile</a>
         </div>
       </div>
     </nav>
@@ -104,6 +105,7 @@ import Review from "./components/Review.vue";
 import Search from "./components/Search.vue";
 import SortPage from "./components/SortPage.vue";
 import InTheatres from "./components/NowPlaying.vue";
+import ProfilePage from './components/ProfilePage.vue'
 import Genre from "./components/Genre.vue";
 
 let generatedNumbers = [];
@@ -125,6 +127,7 @@ export default {
     Review,
     Search,
     InTheatres,
+    ProfilePage,
     Genre,
     SortPage,
   },

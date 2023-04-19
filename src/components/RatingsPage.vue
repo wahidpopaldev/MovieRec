@@ -77,6 +77,26 @@
     this.place_of_birth = personInfo.place_of_birth;
     this.profile_path = "https://image.tmdb.org/t/p/original/" + personInfo.profile_path
     console.log(personInfo)
+    console.log(personInfo.birthday)
+
+  
+    if (personInfo,name===""){
+      this.name = "There is no available information for this field."
+
+    }
+
+    if (personInfo.biography===""){
+      this.biography = "There is no available information for this field."
+    }
+    if (personInfo.birthday===null){
+      this.birthday = "There is no available information for this field."
+    }
+
+    if (personInfo.profile_path===null){
+      console.log("No profile picture")
+      this.profile_path = "silhouette.png";
+    }
+    
 
   
   
@@ -107,4 +127,9 @@
 
 // });//
 </script>
-
+<style>
+#hero {
+  background-color: black;
+  height: 1000px;
+}
+</style>

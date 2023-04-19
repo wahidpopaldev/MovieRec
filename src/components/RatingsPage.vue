@@ -1,8 +1,7 @@
 <template>
     <section id="Ratings">
       <section class = "hero is-dark">
-      </section>
-    </section>
+     
     <p>Information on the personnel</p>
     <!-- <div class="field">
             <label class="label">Movie List</label>
@@ -24,12 +23,13 @@
         <p><strong>Biography: </strong>{{ biography }}</p>
         <p><strong>Birthday: </strong>{{ birthday }}</p>
         <p><strong>Birthplace: </strong>{{ place_of_birth }}</p>
-       
+<!--        
           <div v-if="pageMode == `MoviePage`">
     <MoviePage v-bind:id="id"/>
-  </div>
+  </div> -->
 
-     
+</section>
+    </section>
   </template>
 
 <script>

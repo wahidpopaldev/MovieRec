@@ -3,7 +3,7 @@
       <section class = "hero is-dark">
       </section>
     </section>
-    <section class="hero is-medium is-link">
+    <section class="hero is-medium is-dark">
     <div class="hero-body">
       <h1 class ="title">Here are some Popular titles Trending right now!</h1>
       <div id ="info">
@@ -29,7 +29,7 @@
   </div>
   </section>
   <!-- show 2 -->
-  <section class="hero is-medium is-link">
+  <section class="hero is-medium is-dark">
     <div class="hero-body">
       <div id ="info">
     <div class="column is-3">
@@ -54,7 +54,7 @@
   </div>
   </section>
   <!-- show3 -->
-  <section class="hero is-medium is-link">
+  <section class="hero is-medium is-dark">
     <div class="hero-body">
       <div id ="info">
     <div class="column is-3">
@@ -78,7 +78,7 @@
   </div>
   </section>
   <!-- show4 -->
-  <section class="hero is-medium is-link">
+  <section class="hero is-medium is-dark">
     <div class="hero-body">
       <div id ="info">
     <div class="column is-3">
@@ -102,7 +102,7 @@
   </div>
   </section>
   <!-- show5 -->
-  <section class="hero is-medium is-link">
+  <section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -126,7 +126,7 @@
 </div>
 </section>
 <!-- show6 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -150,7 +150,7 @@
 </div>
 </section>
 <!-- show 7 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -174,7 +174,7 @@
 </div>
 </section>
 <!-- show 8 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -198,7 +198,7 @@
 </div>
 </section>
 <!-- show9 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -222,7 +222,7 @@
 </div>
 </section>
 <!-- show10 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -247,7 +247,7 @@
 </section>
   
   <!-- <button class="button is-danger" v-on:click=loadFirstFive() >LoadMore</button> -->
-  <section class="hero is-link">
+  <section class="hero is-dark">
   <center>
   <button class="button is-danger" @click="loadMore = loadFirstFive()">Load More</button>
   </center>
@@ -259,7 +259,7 @@
   <!-- Referenced from https://vuejs.org/guide/essentials/conditional.html#v-else-if -->
   <div v-if="loader === 'A'">
     <center>
-  <section class="hero is-link">
+  <section class="hero is-dark">
    
   <p><strong>Hit the button to load more results</strong></p>
 </section>
@@ -267,7 +267,7 @@
 </div>
   <div v-else-if="loader === 'B'">
     <!-- show 11 -->
-    <section class="hero is-medium is-link">
+    <section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -291,7 +291,7 @@
 </div>
 </section>
 <!-- show 12 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -315,7 +315,7 @@
 </div>
 </section>
 <!-- show 13 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -339,7 +339,7 @@
 </div>
 </section>
 <!-- show 14 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -363,7 +363,7 @@
 </div>
 </section>
 <!-- show 15 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -386,21 +386,21 @@
   </div>
 </div>
 </section>
-<section class="hero is-link">
+<section class="hero is-dark">
   <center>
   <button class="button is-danger" @click="loadMore = loadNextFive()">Load More</button>
   </center>
 </section>
   <div v-if="loader5 === 'A'">
     <center>
-    <section class="hero is-link">
+    <section class="hero is-dark">
   <p><strong>Hit the button to load more results</strong></p>
    </section>
     </center>
   </div>
   <div v-else-if="loader5 === 'B'">
     <!-- show 16 -->
-    <section class="hero is-medium is-link">
+    <section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -424,7 +424,7 @@
 </div>
 </section>
 <!-- show 17 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -448,7 +448,7 @@
 </div>
 </section>
 <!-- show18 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -472,7 +472,7 @@
 </div>
 </section>
 <!-- show19 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
@@ -496,7 +496,7 @@
 </div>
 </section>
 <!-- show 20 -->
-<section class="hero is-medium is-link">
+<section class="hero is-medium is-dark">
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">

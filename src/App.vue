@@ -78,7 +78,7 @@
     <Search v-on:selected="toMoviePage" />
   </div>
   <div v-if="pageMode == `SortPage`">
-    <SortPage v-bind:id="id" />
+    <SortPage v-bind:id="id" v-on:selected="toMoviePage" />
   </div>
   <div v-if="pageMode == `NowPlaying`">
     <InTheatres v-on:selected="toMoviePage" />

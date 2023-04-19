@@ -75,7 +75,7 @@
     <Review v-bind:id="id" />
   </div>
   <div v-if="pageMode == `Search`">
-    <Search v-bind:id="id" />
+    <Search v-on:selected="toMoviePage" />
   </div>
   <div v-if="pageMode == `SortPage`">
     <SortPage v-bind:id="id" />

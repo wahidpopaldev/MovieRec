@@ -91,7 +91,7 @@
   <div v-if="pageMode == `ProfilePage`">
     <ProfilePage v-bind:id="id" v-on:selected="toMoviePage" />
   </div>
-  <div v-if="pageMode == `Genres`">
+  <div v-if="pageMode == `Genres`">x
     <Genre v-on:selected="toMoviePage" />
   </div>
 </template>

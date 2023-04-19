@@ -125,11 +125,159 @@
 
     </div>
   </section>
-  <button class="button is-danger" v-on:click="showSearchResults()" >Search</button>
-  <div id = "showSearch">
-<p>hello there</p>
+  <!-- <button class="button is-danger" v-on:click=loadFirstFive() >LoadMore</button> -->
+  <center>
+  <button class="button is-danger" @click="loadMore = loadFirstFive()">Load More</button>
+  </center>
+	<!-- <h1 v-if="loadMore==='load'">Vue is awesome!</h1>
+	<h1 v-else>Oh no 😢</h1> -->
+  
+  <!-- Referenced from https://vuejs.org/guide/essentials/conditional.html#v-else-if -->
+  <div v-if="loader === 'A'">
+  <p><strong>Hit the button to load more results</strong></p>
+  </div>
+  <div v-else-if="loader === 'B'">
+    <!-- Load in some more movies -->
+    <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID10)" v-bind:src="poster10">
+              </div>
+    <p><strong>Title: </strong>{{ title10 }}</p>
+    <p><strong>Overview: </strong>{{ overview10 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate10 }}</p>
+    <p><strong>Score: </strong>{{ vote10 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID11)" v-bind:src="poster11">
+              </div>
+    <p><strong>Title: </strong>{{ title11 }}</p>
+    <p><strong>Overview: </strong>{{ overview11 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate11 }}</p>
+    <p><strong>Score: </strong>{{ vote11 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID12)" v-bind:src="poster12">
+              </div>
+    <p><strong>Title: </strong>{{ title12 }}</p>
+    <p><strong>Overview: </strong>{{ overview12 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate12 }}</p>
+    <p><strong>Score: </strong>{{ vote12 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID13)" v-bind:src="poster13">
+              </div>
+    <p><strong>Title: </strong>{{ title13 }}</p>
+    <p><strong>Overview: </strong>{{ overview13 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate13 }}</p>
+    <p><strong>Score: </strong>{{ vote13 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID14)" v-bind:src="poster14">
+              </div>
+    <p><strong>Title: </strong>{{ title14 }}</p>
+    <p><strong>Overview: </strong>{{ overview14 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate14 }}</p>
+    <p><strong>Score: </strong>{{ vote14 }}</p>
+
+    </div>
+  </section>
+  <!-- load 5 more after -->
+  <center>
+  <button class="button is-danger" @click="loadMore = loadNextFive()">Load More</button>
+  </center>
+  <div v-if="loader5 === 'A'">
+    A
+  </div>
+  <div v-else-if="loader5 === 'B'">
+    <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID15)" v-bind:src="poster15">
+              </div>
+    <p><strong>Title: </strong>{{ title15 }}</p>
+    <p><strong>Overview: </strong>{{ overview15 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate15 }}</p>
+    <p><strong>Score: </strong>{{ vote15 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID16)" v-bind:src="poster16">
+              </div>
+    <p><strong>Title: </strong>{{ title16 }}</p>
+    <p><strong>Overview: </strong>{{ overview16 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate16 }}</p>
+    <p><strong>Score: </strong>{{ vote16 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID17)" v-bind:src="poster17">
+              </div>
+    <p><strong>Title: </strong>{{ title17 }}</p>
+    <p><strong>Overview: </strong>{{ overview17 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate17 }}</p>
+    <p><strong>Score: </strong>{{ vote17 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID18)" v-bind:src="poster18">
+              </div>
+    <p><strong>Title: </strong>{{ title18 }}</p>
+    <p><strong>Overview: </strong>{{ overview18 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate18 }}</p>
+    <p><strong>Score: </strong>{{ vote18 }}</p>
+
+    </div>
+  </section>
+  <section class="hero is-medium is-link">
+    <div class="hero-body">
+    <div class="column is-3">
+                  <img  v-on:dblclick="moreInfo(movieID19)" v-bind:src="poster19">
+              </div>
+    <p><strong>Title: </strong>{{ title19 }}</p>
+    <p><strong>Overview: </strong>{{ overview19 }}</p>
+    <p><strong>Release Date: </strong>{{ releaseDate19 }}</p>
+    <p><strong>Score: </strong>{{ vote19 }}</p>
+
+    </div>
+  </section>
+  
+  </div>
+  <div v-else>
+    <p>Hit the Button to see more!</p>
   </div>
 
+  <!-- end of division for the v-if -->
+  </div>
+  
+  <div v-else>
+    <p><strong>Hit the button to load more results</strong></p>
+</div>
 
 
 
@@ -141,6 +289,9 @@ export default {
   name: "PopularPage",
   data(){
     return{
+    loadMore: "",
+    loader: "A",
+    loader5: "A",
       //position1
     title: "",
     overview: "",
@@ -211,6 +362,76 @@ export default {
     releaseDate9: "",
     vote9: "",
     movieID9: "",
+    //postion11
+    title10:"",
+    overview10:"",
+    poster10: "",
+    releaseDate10: "",
+    vote10: "",
+    movieID10: "",
+    //postion12
+    title11:"",
+    overview11:"",
+    poster11: "",
+    releaseDate11: "",
+    vote11: "",
+    movieID11: "",
+    //postion13
+    title12:"",
+    overview12:"",
+    poster12: "",
+    releaseDate12: "",
+    vote12: "",
+    movieID12: "",
+    //postion14
+    title13:"",
+    overview13:"",
+    poster13: "",
+    releaseDate13: "",
+    vote13: "",
+    movieID13: "",
+    //postion15
+    title14:"",
+    overview14:"",
+    poster14: "",
+    releaseDate14: "",
+    vote14: "",
+    movieID14: "",
+    //postion16
+    title15:"",
+    overview15:"",
+    poster15: "",
+    releaseDate15: "",
+    vote15: "",
+    movieID15: "",
+    //postion17
+    title16:"",
+    overview16:"",
+    poster16: "",
+    releaseDate16: "",
+    vote16: "",
+    movieID16: "",
+    //postion18
+    title17:"",
+    overview17:"",
+    poster17: "",
+    releaseDate17: "",
+    vote17: "",
+    movieID17: "",
+    //postion19
+    title18:"",
+    overview18:"",
+    poster18: "",
+    releaseDate18: "",
+    vote18: "",
+    movieID18: "",
+    //postion20
+    title19:"",
+    overview19:"",
+    poster19: "",
+    releaseDate19: "",
+    vote19: "",
+    movieID19: "",
 
 
     }
@@ -311,6 +532,92 @@ export default {
     this.vote9 = trendingInfo.results[9].vote_average
     this.movieID9 = trendingInfo.results[9].id
 
+    //trending11
+    this.title10 = trendingInfo.results[10].title;
+    this.overview10 = trendingInfo.results[10].overview;
+    this.poster10 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[10].poster_path;
+    this.releaseDate10 = trendingInfo.results[10].release_date
+    this.vote10 = trendingInfo.results[10].vote_average
+    this.movieID10 = trendingInfo.results[10].id
+    
+    //trending12
+    this.title11 = trendingInfo.results[11].title;
+    this.overview11 = trendingInfo.results[11].overview;
+    this.poster11 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[11].poster_path;
+    this.releaseDate11 = trendingInfo.results[11].release_date
+    this.vote11 = trendingInfo.results[11].vote_average
+    this.movieID11 = trendingInfo.results[11].id
+
+    //trending13
+    this.title12 = trendingInfo.results[12].title;
+    this.overview12 = trendingInfo.results[12].overview;
+    this.poster12 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[12].poster_path;
+    this.releaseDate12 = trendingInfo.results[12].release_date
+    this.vote12 = trendingInfo.results[12].vote_average
+    this.movieID12 = trendingInfo.results[12].id
+
+    //trending14
+    this.title13 = trendingInfo.results[13].title;
+    this.overview13 = trendingInfo.results[13].overview;
+    this.poster13 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[13].poster_path;
+    this.releaseDate13 = trendingInfo.results[13].release_date
+    this.vote13 = trendingInfo.results[13].vote_average
+    this.movieID13 = trendingInfo.results[13].id
+
+    //trending15
+    this.title14 = trendingInfo.results[14].title;
+    this.overview14 = trendingInfo.results[14].overview;
+    this.poster14 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[14].poster_path;
+    this.releaseDate14 = trendingInfo.results[14].release_date
+    this.vote14 = trendingInfo.results[14].vote_average
+    this.movieID14 = trendingInfo.results[14].id
+
+    //trending16
+    this.title15 = trendingInfo.results[15].title;
+    this.overview15 = trendingInfo.results[15].overview;
+    this.poster15 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[15].poster_path;
+    this.releaseDate15 = trendingInfo.results[15].release_date
+    this.vote15 = trendingInfo.results[15].vote_average
+    this.movieID15 = trendingInfo.results[15].id
+
+    //trending17
+    this.title16 = trendingInfo.results[16].title;
+    this.overview16 = trendingInfo.results[16].overview;
+    this.poster16 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[16].poster_path;
+    this.releaseDate16 = trendingInfo.results[16].release_date
+    this.vote16 = trendingInfo.results[16].vote_average
+    this.movieID16 = trendingInfo.results[16].id
+
+    //trending18
+    this.title17 = trendingInfo.results[17].title;
+    this.overview17 = trendingInfo.results[17].overview;
+    this.poster17 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[17].poster_path;
+    this.releaseDate17 = trendingInfo.results[17].release_date
+    this.vote17 = trendingInfo.results[17].vote_average
+    this.movieID17 = trendingInfo.results[17].id
+
+    //trending19
+    this.title18 = trendingInfo.results[18].title;
+    this.overview18 = trendingInfo.results[18].overview;
+    this.poster18 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[18].poster_path;
+    this.releaseDate18 = trendingInfo.results[18].release_date
+    this.vote18 = trendingInfo.results[18].vote_average
+    this.movieID18 = trendingInfo.results[18].id
+
+    //trending20
+    this.title19 = trendingInfo.results[19].title;
+    this.overview19 = trendingInfo.results[19].overview;
+    this.poster19 = "https://image.tmdb.org/t/p/original/" + trendingInfo.results[19].poster_path;
+    this.releaseDate19 = trendingInfo.results[19].release_date
+    this.vote19 = trendingInfo.results[19].vote_average
+    this.movieID19 = trendingInfo.results[19].id
+
+
+
+
+
+
+
 
 
 
@@ -328,13 +635,13 @@ export default {
 
   },
   methods:{
-   showSearchResults() {
-        var searched = document.getElementById("showSearch");
-        if (searched.style.display === "none") {
-          searched.style.display = "block";
-        } else {
-          searched.style.display = "none";
-        }
+   loadFirstFive() {
+        this.loadMore = "load";
+        this.loader = "B";
+       
+      },
+      loadNextFive() {
+        this.loader5 = "B";
        
       },
       moreInfo(movieID){

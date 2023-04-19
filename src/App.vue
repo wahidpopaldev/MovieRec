@@ -14,6 +14,7 @@
                   <a class="navbar-item" @click="pageMode = 'NowPlaying'">Now Playing</a>
                   <!-- <a class="navbar-item" @click="pageMode = 'RatingPage'">People</a> -->
                   <a class="navbar-item" @click="pageMode = 'PopularPage'">Popular Movies Page</a>
+                  <a class="navbar-item" @click="pageMode = 'Genres'">Genres</a>
                   <a class="navbar-item" @click="pageMode = 'Review'">Reviews</a>
                   <a class="navbar-item" @click="pageMode = 'Search'">Search</a>
                   <a class="navbar-item" @click="pageMode = 'ProfilePage'">My Profile</a>
@@ -49,7 +50,7 @@
     <RatingPage v-bind:id="id"/>
   </div>
   <div v-if="pageMode == `PopularPage`">
-    <PopularPage v-bind:id="id"/>
+    <PopularPage  v-on:selected="toMoviePage"/>
   </div>
   <div v-if="pageMode == `Review`">
     <Review v-bind:id="id"/>
@@ -63,6 +64,9 @@
   <div v-if="pageMode == `ProfilePage`">
     <ProfilePage v-bind:id="id" v-on:selected="toMoviePage"/>
   </div>
+  <div v-if="pageMode == `Genres`">
+    <Genre v-on:selected="toMoviePage"/>
+  </div>
 </template>
 
 <script>
@@ -74,6 +78,8 @@
   import Search from './components/Search.vue'
   import InTheatres from './components/NowPlaying.vue'
   import ProfilePage from './components/ProfilePage.vue'
+  import Genre from './components/Genre.vue'
+
 
   let generatedNumbers = [];
 
@@ -95,6 +101,7 @@
       Search,
       InTheatres,
       ProfilePage,
+      Genre
     },
     data(){
       return{

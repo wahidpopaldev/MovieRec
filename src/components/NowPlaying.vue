@@ -11,13 +11,13 @@
                 <div class="column is-half">
                     <div v-for="(movie, index) in upcomingMovies" v-bind:key="index"  id="UpcomingDivider">
                         <div id="TitleCutOff">
-                            <strong class="movieTitle" v-on:dblclick="moreInfo(movie.id)">{{ movie.title }}</strong>
+                            <strong class="movieTitle is-clickable" v-on:click="moreInfo(movie.id)">{{ movie.title }}</strong>
                             <p>{{ movie.releaseDate }} | {{ movie.language }}</p>
                         </div>
                         <div class="columns" id="MovieDisplay">
 
                             <div class="column is-5" id="testBorder">
-                                <img id="upcomingPoster"  v-on:dblclick="moreInfo(movie.id)" v-bind:src="movie.poster">
+                                <img id="upcomingPoster" class="is-clickable" v-on:click="moreInfo(movie.id)" v-bind:src="movie.poster">
                             </div>
 
                             <div class="column is-half">
@@ -35,14 +35,14 @@
                     <div v-for="(movie, index) in upcomingMovies2" v-bind:key="index"  id="UpcomingDivider">
                         
                         <div id="TitleCutOff">
-                            <strong class="movieTitle"  v-on:dblclick="moreInfo(movie.id)">{{ movie.title }}</strong>
+                            <strong class="movieTitle is-clickable"  v-on:click="moreInfo(movie.id)">{{ movie.title }}</strong>
                             <p>{{ movie.releaseDate }} | {{ movie.language }}</p>
                         </div>
 
                         <div class="columns" id="MovieDisplay">
 
                             <div class="column is-5">
-                                <img id="upcomingPoster"  v-on:dblclick="moreInfo(movie.id)" v-bind:src="movie.poster">
+                                <img id="upcomingPoster" class="is-clickable" v-on:click="moreInfo(movie.id)" v-bind:src="movie.poster">
                             </div>
 
                             <div class="column is-half">

@@ -45,7 +45,7 @@
             id="UpcomingDivider"
           >
             <div id="TitleCutOff">
-              <strong class="movieTitle is-clickable" v-on:dblclick="moreInfo(movie.id)">{{
+              <strong class="movieTitle is-clickable" v-on:click="moreInfo(movie.id)">{{
                 movie.title
               }}</strong>
               <p>{{ movie.releaseDate }}&emsp;|&emsp;{{ movie.language }}</p>
@@ -55,7 +55,7 @@
                 <img
                   id="upcomingPoster"
                   class="is-clickable"
-                  v-on:dblclick="moreInfo(movie.id)"
+                  v-on:click="moreInfo(movie.id)"
                   v-bind:src="movie.poster"
                 />
               </div>
@@ -77,7 +77,7 @@
             id="UpcomingDivider"
           >
             <div id="TitleCutOff">
-              <strong class="movieTitle is-clickable" v-on:dblclick="moreInfo(movie.id)">{{
+              <strong class="movieTitle is-clickable" v-on:click="moreInfo(movie.id)">{{
                 movie.title
               }}</strong>
               <p>{{ movie.releaseDate }}&emsp;|&emsp;{{ movie.language }}</p>
@@ -88,7 +88,7 @@
                 <img
                   id="upcomingPoster"
                   class="is-clickable"
-                  v-on:dblclick="moreInfo(movie.id)"
+                  v-on:click="moreInfo(movie.id)"
                   v-bind:src="movie.poster"
                 />
               </div>

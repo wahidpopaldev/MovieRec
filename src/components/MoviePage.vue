@@ -2,7 +2,7 @@
   <section id="MovieInfo">
     <section class = "hero is-dark">
       <div id="MoviePage" :style='{backgroundImage: `url(${background})`}' >
-          <h1 class=" is-1 white has-text-white" id="movieTitle">{{ title }}</h1>
+          <h1 class="is-1 white has-text-white" id="movieTitle">{{ title }}</h1>
           <h2 class = "is-4 has-text-white	" id="movieTagline">{{ subline }}</h2>
           <div class="columns">
               <div class="column is-3">
@@ -62,7 +62,7 @@
             <div class="columns">
 
               <div class="column is-4 devider">
-                <img id="actorpicture" v-bind:src="cast.picture" v-on:dblclick="personInfo(cast.spot)">
+                <img id="actorpicture" class="is-clickable" v-bind:src="cast.picture" v-on:click="personInfo(cast.spot)">
               </div>
 
               <div class="column is-half">
@@ -81,7 +81,7 @@
             <div class="columns">
 
               <div class="column is-4">
-                  <img id="actorpicture" v-bind:src="crew.picture" v-on:dblclick="personInfoCrew(crew.id)">
+                  <img id="actorpicture" class="is-clickable" v-bind:src="crew.picture" v-on:click="personInfoCrew(crew.id)">
               </div>
 
               <div class="column is-half">
@@ -100,7 +100,7 @@
             <div class="columns">
 
               <div class="column is-4">
-                <img id="MoviePageRecPoster" v-bind:src="reccomendation.poster" v-on:dblclick="changeMoviePage(reccomendation.id)">
+                <img id="MoviePageRecPoster" class="is-clickable" v-bind:src="reccomendation.poster" v-on:click="changeMoviePage(reccomendation.id)">
               </div>
 
               <div class="column is-half">

@@ -8,7 +8,7 @@
       <h1 class ="title">Here are some Popular titles Trending right now!</h1>
       <div id ="info">
     <div class="column is-3">
-                  <img  class="is-clickable" v-on:dblclick="moreInfo(movieID)" v-bind:src="poster" >
+                  <img  class="is-clickable" v-on:click="moreInfo(movieID)" v-bind:src="poster" >
               </div>
    
     <p><strong>Title: </strong>{{ title }}</p>
@@ -33,7 +33,7 @@
     <div class="hero-body">
       <div id ="info">
     <div class="column is-3">
-                  <img class="is-clickable" v-on:dblclick="moreInfo(movieID1)" v-bind:src="poster1" >
+                  <img class="is-clickable" v-on:click="moreInfo(movieID1)" v-bind:src="poster1" >
               </div>
    
     <p><strong>Title: </strong>{{ title1 }}</p>
@@ -58,7 +58,7 @@
     <div class="hero-body">
       <div id ="info">
     <div class="column is-3">
-                  <img class="is-clickable" v-on:dblclick="moreInfo(movieID2)" v-bind:src="poster2" >
+                  <img class="is-clickable" v-on:click="moreInfo(movieID2)" v-bind:src="poster2" >
               </div>
    
     <p><strong>Title: </strong>{{ title2 }}</p>
@@ -82,7 +82,7 @@
     <div class="hero-body">
       <div id ="info">
     <div class="column is-3">
-                  <img class="is-clickable" v-on:dblclick="moreInfo(movieID3)" v-bind:src="poster3" >
+                  <img class="is-clickable" v-on:click="moreInfo(movieID3)" v-bind:src="poster3" >
               </div>
    
     <p><strong>Title: </strong>{{ title3 }}</p>
@@ -106,7 +106,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID4)" v-bind:src="poster4" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID4)" v-bind:src="poster4" >
             </div>
  
   <p><strong>Title: </strong>{{ title4 }}</p>
@@ -130,7 +130,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID5)" v-bind:src="poster5" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID5)" v-bind:src="poster5" >
             </div>
  
   <p><strong>Title: </strong>{{ title5 }}</p>
@@ -154,7 +154,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID6)" v-bind:src="poster6" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID6)" v-bind:src="poster6" >
             </div>
  
   <p><strong>Title: </strong>{{ title6 }}</p>
@@ -178,7 +178,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID7)" v-bind:src="poster7" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID7)" v-bind:src="poster7" >
             </div>
  
   <p><strong>Title: </strong>{{ title7 }}</p>
@@ -202,7 +202,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID8)" v-bind:src="poster8" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID8)" v-bind:src="poster8" >
             </div>
  
   <p><strong>Title: </strong>{{ title8 }}</p>
@@ -226,7 +226,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID9)" v-bind:src="poster9" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID9)" v-bind:src="poster9" >
             </div>
  
   <p><strong>Title: </strong>{{ title9 }}</p>
@@ -271,7 +271,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID10)" v-bind:src="poster10" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID10)" v-bind:src="poster10" >
             </div>
  
   <p><strong>Title: </strong>{{ title10 }}</p>
@@ -295,7 +295,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID11)" v-bind:src="poster11" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID11)" v-bind:src="poster11" >
             </div>
  
   <p><strong>Title: </strong>{{ title11 }}</p>
@@ -319,7 +319,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID12)" v-bind:src="poster12" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID12)" v-bind:src="poster12" >
             </div>
  
   <p><strong>Title: </strong>{{ title12 }}</p>
@@ -343,7 +343,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID13)" v-bind:src="poster13" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID13)" v-bind:src="poster13" >
             </div>
  
   <p><strong>Title: </strong>{{ title13 }}</p>
@@ -367,7 +367,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID14)" v-bind:src="poster14" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID14)" v-bind:src="poster14" >
             </div>
  
   <p><strong>Title: </strong>{{ title14 }}</p>
@@ -404,7 +404,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID15)" v-bind:src="poster15" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID15)" v-bind:src="poster15" >
             </div>
  
   <p><strong>Title: </strong>{{ title15 }}</p>
@@ -428,7 +428,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID16)" v-bind:src="poster16" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID16)" v-bind:src="poster16" >
             </div>
  
   <p><strong>Title: </strong>{{ title16 }}</p>
@@ -452,7 +452,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID17)" v-bind:src="poster17" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID17)" v-bind:src="poster17" >
             </div>
  
   <p><strong>Title: </strong>{{ title17 }}</p>
@@ -476,7 +476,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID18)" v-bind:src="poster18" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID18)" v-bind:src="poster18" >
             </div>
  
   <p><strong>Title: </strong>{{ title18 }}</p>
@@ -500,7 +500,7 @@
   <div class="hero-body">
     <div id ="info">
   <div class="column is-3">
-                <img class="is-clickable" v-on:dblclick="moreInfo(movieID19)" v-bind:src="poster19" >
+                <img class="is-clickable" v-on:click="moreInfo(movieID19)" v-bind:src="poster19" >
             </div>
  
   <p><strong>Title: </strong>{{ title19 }}</p>

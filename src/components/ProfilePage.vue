@@ -3,51 +3,55 @@
         <br><text id="welcome">Your Profile</text><br>
         <br><br>
     </div>
-    
-    <div id="information">
-        <h1><strong id="information_header">Personal Information</strong></h1><br>
-            <div v-if="!editingName">
-                <strong>Name:</strong> {{ fullName }}
-                <button id="edit_button" class="mr-5 button is-small is-dark is-outlined" @click="startEditing('name')">Edit</button>
-            </div>
-            <div class="field is-horizontal" v-if="editingName">
-                <label id="info_labels" class="has-text-weight-bold" for="fullName">Name:</label>
-                <input class="input is-dark" type="text" placeholder="Name" id="fullName" v-model="fullNameEdit" />
-                <button id="save_button" class="button is-small is-info" @click="saveProfile('name')">Save</button>
-                <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('name')">Cancel</button>
-            </div><br>
-            <div v-if="!editingEmail">
-                <strong>Email:</strong> {{ email }}
-                <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('email')">Edit</button>
-            </div>
-            <div class="field is-horizontal" v-if="editingEmail">
-                <label id="info_labels" class="has-text-weight-bold" for="email">Email:</label>
-                <input class="input is-dark" type="email" placeholder="Email" id="email" v-model="emailEdit" />
-                <button id="save_button" class="button is-small is-info" @click="saveProfile('email')">Save</button>
-                <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('email')">Cancel</button>
-            </div><br>
-            <div v-if="!editingPhone">
-                <strong>Phone:</strong> {{ phone }}
-                <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('phone')">Edit</button>
-            </div>
-            <div class="field is-horizontal" v-if="editingPhone">
-                <label id="info_labels" class="has-text-weight-bold" for="phone">Phone:</label>
-                <input class="input is-dark" type="tel" placeholder="Phone" id="phone" v-model="phoneEdit" />
-                <button id="save_button" class="button is-small is-info" @click="saveProfile('phone')">Save</button>
-                <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('phone')">Cancel</button>
-            </div><br>
-            <div v-if="!editingAddress">
-                <strong>City:</strong> {{ address }}
-                <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('address')">Edit</button>
-            </div>
-            <div class="field is-horizontal" v-if="editingAddress">
-                <label id="info_labels" class="has-text-weight-bold" for="address">City:</label>
-                <textarea class="input is-dark" placeholder="City" id="address" v-model="addressEdit"></textarea>
-                <button id="save_button" class="button is-small is-info" @click="saveProfile('address')">Save</button>
-                <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('address')">Cancel</button>
-            </div>
+    <div class="container is-fluid ">
+        <div class="columns is-multiline">
+            <div id="information">
+            <h1><strong id="information_header">Personal Information</strong></h1><br>
+                <div v-if="!editingName">
+                    <strong>Name:</strong> {{ fullName }}
+                    <button id="edit_button" class="mr-5 button is-small is-dark is-outlined" @click="startEditing('name')">Edit</button>
+                </div>
+                <div class="field is-horizontal" v-if="editingName">
+                    <label id="info_labels" class="has-text-weight-bold" for="fullName">Name:</label>
+                    <input class="input is-dark" type="text" placeholder="Name" id="fullName" v-model="fullNameEdit" />
+                    <button id="save_button" class="button is-small is-info" @click="saveProfile('name')">Save</button>
+                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('name')">Cancel</button>
+                </div><br>
+                <div v-if="!editingEmail">
+                    <strong>Email:</strong> {{ email }}
+                    <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('email')">Edit</button>
+                </div>
+                <div class="field is-horizontal" v-if="editingEmail">
+                    <label id="info_labels" class="has-text-weight-bold" for="email">Email:</label>
+                    <input class="input is-dark" type="email" placeholder="Email" id="email" v-model="emailEdit" />
+                    <button id="save_button" class="button is-small is-info" @click="saveProfile('email')">Save</button>
+                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('email')">Cancel</button>
+                </div><br>
+                <div v-if="!editingPhone">
+                    <strong>Phone:</strong> {{ phone }}
+                    <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('phone')">Edit</button>
+                </div>
+                <div class="field is-horizontal" v-if="editingPhone">
+                    <label id="info_labels" class="has-text-weight-bold" for="phone">Phone:</label>
+                    <input class="input is-dark" type="tel" placeholder="Phone" id="phone" v-model="phoneEdit" />
+                    <button id="save_button" class="button is-small is-info" @click="saveProfile('phone')">Save</button>
+                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('phone')">Cancel</button>
+                </div><br>
+                <div v-if="!editingAddress">
+                    <strong>City:</strong> {{ address }}
+                    <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('address')">Edit</button>
+                </div>
+                <div class="field is-horizontal" v-if="editingAddress">
+                    <label id="info_labels" class="has-text-weight-bold" for="address">City:</label>
+                    <textarea class="input is-dark" placeholder="City" id="address" v-model="addressEdit"></textarea>
+                    <button id="save_button" class="button is-small is-info" @click="saveProfile('address')">Save</button>
+                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('address')">Cancel</button>
+                </div>
         
+            </div>
+        </div>
     </div>
+    
 
     
     <h1><strong class="has-text-info" id="movie_list_header">My Movie List ❤</strong></h1><br>
@@ -160,7 +164,9 @@
     }
     #information{
         font-size: 20px;
-        margin: 4rem;
+        margin-top: 4rem;
+        margin-left: 3rem;
+        margin-bottom: 5rem;
     }
     #edit_button{
         margin-right: 10rem;
@@ -169,7 +175,7 @@
         margin-left: 5rem;
     }
     #cancel_button{
-        margin-right: 110rem;
+        
         margin-left: 1rem;
     }
     #info_labels{

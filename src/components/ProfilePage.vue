@@ -58,7 +58,7 @@
     <div class="container is-fluid has-background-dark">
         <div class="columns is-multiline">
             <div v-for="(movie, index) in movieList" v-bind:key="index" id="movie_list">
-                <img v-bind:src="movie.poster" v-on:click="moreInfo(movie.id)" id="poster">
+                <img class="is-clickable" v-bind:src="movie.poster" v-on:click="moreInfo(movie.id)" id="poster">
             </div>
         </div>
     </div>

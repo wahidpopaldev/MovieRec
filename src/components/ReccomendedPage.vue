@@ -3,7 +3,7 @@
     <section class = "hero is-dark">
         <div class="columns">
           <div class="column is-4 recTextLeft " id="rec1info">
-              <h1 id="title" v-on:dblclick="moreInfo()">{{ title }}</h1>
+              <h1 id="title" class="is-clickable" v-on:click="moreInfo()">{{ title }}</h1>
               <p id="info">{{ date }} &emsp;|&emsp; {{ language }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
               <p><strong>Genre:</strong> {{ genre }}</p>
               <br>
@@ -31,7 +31,7 @@
           </div>
 
           <div class="column is-3" id="rec1poster">
-              <img id="recposter" v-bind:src="poster" v-on:dblclick="moreInfo()">
+              <img id="recposter" class="is-clickable" v-bind:src="poster" v-on:click="moreInfo()">
           </div>
 
           <div class="column" id="rec1photos">
@@ -47,7 +47,7 @@
       <section class = "hero">
         <div class="columns">
             <div class="column is-3" id="rec2poster">
-                <img id="recposter" v-bind:src="poster" v-on:dblclick="moreInfo()">
+                <img id="recposter" class="is-clickable" v-bind:src="poster" v-on:click="moreInfo()">
             </div>
 
             <div class="column is-5" id="rec2photos">
@@ -58,7 +58,7 @@
             </div>
 
             <div class="column  is-4 recTextRight" id="rec2info">
-                <h1 id="title" v-on:dblclick="moreInfo()">{{ title }}</h1>
+                <h1 id="title" class="is-clickable" v-on:click="moreInfo()">{{ title }}</h1>
                 <p id="info">{{ date }} &emsp;|&emsp; {{ language }} &emsp;|&emsp; {{ runtime }} &emsp;|&emsp; {{ company }}</p>
                 <p><strong>Genre:</strong> {{ genre }}</p>
                 <br>

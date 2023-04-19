@@ -6,267 +6,520 @@
     <section class="hero is-medium is-link">
     <div class="hero-body">
       <h1 class ="title">Here are some Popular titles Trending right now!</h1>
-
+      <div id ="info">
     <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID)" v-bind:src="poster" >
+                  <img  class="is-clickable" v-on:dblclick="moreInfo(movieID)" v-bind:src="poster" >
               </div>
+   
     <p><strong>Title: </strong>{{ title }}</p>
+    <p><br></p>
     <p><strong>Overview: </strong>{{ overview }}</p>
+    <p><br></p>
     <p><strong>Release Date: </strong>{{ releaseDate }}</p>
-    <p><strong>Score: </strong>{{ vote}}</p>
-
+    <p><br></p>
+    <!-- <p><strong>Score: </strong>{{ vote}}</p> -->
+  
+    <div class ="columns">
+      <p><strong>Score: </strong></p>
+    <div class="field is-horizontal" v-for="i in starz" :key="i">
+    <p><img id="stars"  v-bind:src="'star.png'"></p>
+  </div>
     </div>
+    </div>
+  </div>
   </section>
+  <!-- show 2 -->
   <section class="hero is-medium is-link">
     <div class="hero-body">
+      <div id ="info">
     <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID1)" v-bind:src="poster1">
+                  <img class="is-clickable" v-on:dblclick="moreInfo(movieID1)" v-bind:src="poster1" >
               </div>
+   
     <p><strong>Title: </strong>{{ title1 }}</p>
+    <p><br></p>
     <p><strong>Overview: </strong>{{ overview1 }}</p>
+    <p><br></p>
     <p><strong>Release Date: </strong>{{ releaseDate1 }}</p>
-    <p><strong>Score: </strong>{{ vote1}}</p>
-
+    <p><br></p>
+    <!-- <p><strong>Score: </strong>{{ vote}}</p> -->
+  
+    <div class ="columns">
+      <p><strong>Score: </strong></p>
+    <div class="field is-horizontal" v-for="i in starz1" :key="i">
+    <p><img id="stars"  v-bind:src="'star.png'"></p>
+  </div>
     </div>
+    </div>
+  </div>
   </section>
+  <!-- show3 -->
   <section class="hero is-medium is-link">
     <div class="hero-body">
+      <div id ="info">
     <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID2)" v-bind:src="poster2">
+                  <img class="is-clickable" v-on:dblclick="moreInfo(movieID2)" v-bind:src="poster2" >
               </div>
+   
     <p><strong>Title: </strong>{{ title2 }}</p>
+    <p><br></p>
     <p><strong>Overview: </strong>{{ overview2 }}</p>
+    <p><br></p>
     <p><strong>Release Date: </strong>{{ releaseDate2 }}</p>
-    <p><strong>Score: </strong>{{ vote2}}</p>
-
+    <p><br></p>
+  
+    <div class ="columns">
+      <p><strong>Score: </strong></p>
+    <div class="field is-horizontal" v-for="i in starz2" :key="i">
+    <p><img id="stars"  v-bind:src="'star.png'"></p>
+  </div>
     </div>
+    </div>
+  </div>
   </section>
+  <!-- show4 -->
   <section class="hero is-medium is-link">
     <div class="hero-body">
+      <div id ="info">
     <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID3)" v-bind:src="poster3">
+                  <img class="is-clickable" v-on:dblclick="moreInfo(movieID3)" v-bind:src="poster3" >
               </div>
+   
     <p><strong>Title: </strong>{{ title3 }}</p>
+    <p><br></p>
     <p><strong>Overview: </strong>{{ overview3 }}</p>
+    <p><br></p>
     <p><strong>Release Date: </strong>{{ releaseDate3 }}</p>
-    <p><strong>Score: </strong>{{ vote3}}</p>
-
+    <p><br></p>
+  
+    <div class ="columns">
+      <p><strong>Score: </strong></p>
+    <div class="field is-horizontal" v-for="i in starz3" :key="i">
+    <p><img id="stars"  v-bind:src="'star.png'"></p>
+  </div>
     </div>
+    </div>
+  </div>
   </section>
+  <!-- show5 -->
   <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID4)" v-bind:src="poster4">
-              </div>
-    <p><strong>Title: </strong>{{ title4 }}</p>
-    <p><strong>Overview: </strong>{{ overview4 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate4 }}</p>
-    <p><strong>Score: </strong>{{ vote4}}</p>
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID4)" v-bind:src="poster4" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title4 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview4 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate4 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID5)" v-bind:src="poster5">
-              </div>
-    <p><strong>Title: </strong>{{ title5 }}</p>
-    <p><strong>Overview: </strong>{{ overview5 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate5 }}</p>
-    <p><strong>Score: </strong>{{ vote5}}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz4" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show6 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID5)" v-bind:src="poster5" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title5 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview5 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate5 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID6)" v-bind:src="poster6">
-              </div>
-    <p><strong>Title: </strong>{{ title6 }}</p>
-    <p><strong>Overview: </strong>{{ overview6 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate6 }}</p>
-    <p><strong>Score: </strong>{{ vote6 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz5" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 7 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID6)" v-bind:src="poster6" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title6 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview6 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate6 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img v-on:dblclick="moreInfo(movieID7)" v-bind:src="poster7">
-              </div>
-    <p><strong>Title: </strong>{{ title7 }}</p>
-    <p><strong>Overview: </strong>{{ overview7 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate7 }}</p>
-    <p><strong>Score: </strong>{{ vote7 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz6" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 8 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID7)" v-bind:src="poster7" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title7 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview7 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate7 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID8)" v-bind:src="poster8">
-              </div>
-    <p><strong>Title: </strong>{{ title8 }}</p>
-    <p><strong>Overview: </strong>{{ overview8 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate8 }}</p>
-    <p><strong>Score: </strong>{{ vote8 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz7" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show9 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID8)" v-bind:src="poster8" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title8 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview8 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate8 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID9)" v-bind:src="poster9">
-              </div>
-    <p><strong>Title: </strong>{{ title9 }}</p>
-    <p><strong>Overview: </strong>{{ overview9 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate9 }}</p>
-    <p><strong>Score: </strong>{{ vote9 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz8" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show10 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID9)" v-bind:src="poster9" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title9 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview9 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate9 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz9" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+  
   <!-- <button class="button is-danger" v-on:click=loadFirstFive() >LoadMore</button> -->
+  <section class="hero is-link">
   <center>
   <button class="button is-danger" @click="loadMore = loadFirstFive()">Load More</button>
   </center>
+</section>
+ 
 	<!-- <h1 v-if="loadMore==='load'">Vue is awesome!</h1>
 	<h1 v-else>Oh no 😢</h1> -->
   
   <!-- Referenced from https://vuejs.org/guide/essentials/conditional.html#v-else-if -->
   <div v-if="loader === 'A'">
+    <center>
+  <section class="hero is-link">
+   
   <p><strong>Hit the button to load more results</strong></p>
-  </div>
+</section>
+</center>
+</div>
   <div v-else-if="loader === 'B'">
-    <!-- Load in some more movies -->
+    <!-- show 11 -->
     <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID10)" v-bind:src="poster10">
-              </div>
-    <p><strong>Title: </strong>{{ title10 }}</p>
-    <p><strong>Overview: </strong>{{ overview10 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate10 }}</p>
-    <p><strong>Score: </strong>{{ vote10 }}</p>
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID10)" v-bind:src="poster10" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title10 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview10 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate10 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID11)" v-bind:src="poster11">
-              </div>
-    <p><strong>Title: </strong>{{ title11 }}</p>
-    <p><strong>Overview: </strong>{{ overview11 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate11 }}</p>
-    <p><strong>Score: </strong>{{ vote11 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz10" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 12 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID11)" v-bind:src="poster11" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title11 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview11 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate11 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID12)" v-bind:src="poster12">
-              </div>
-    <p><strong>Title: </strong>{{ title12 }}</p>
-    <p><strong>Overview: </strong>{{ overview12 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate12 }}</p>
-    <p><strong>Score: </strong>{{ vote12 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz11" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 13 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID12)" v-bind:src="poster12" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title12 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview12 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate12 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID13)" v-bind:src="poster13">
-              </div>
-    <p><strong>Title: </strong>{{ title13 }}</p>
-    <p><strong>Overview: </strong>{{ overview13 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate13 }}</p>
-    <p><strong>Score: </strong>{{ vote13 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz12" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 14 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID13)" v-bind:src="poster13" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title13 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview13 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate13 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID14)" v-bind:src="poster14">
-              </div>
-    <p><strong>Title: </strong>{{ title14 }}</p>
-    <p><strong>Overview: </strong>{{ overview14 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate14 }}</p>
-    <p><strong>Score: </strong>{{ vote14 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz13" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 15 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID14)" v-bind:src="poster14" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title14 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview14 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate14 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <!-- load 5 more after -->
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz14" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<section class="hero is-link">
   <center>
   <button class="button is-danger" @click="loadMore = loadNextFive()">Load More</button>
   </center>
+</section>
   <div v-if="loader5 === 'A'">
-    A
+    <center>
+    <section class="hero is-link">
+  <p><strong>Hit the button to load more results</strong></p>
+   </section>
+    </center>
   </div>
   <div v-else-if="loader5 === 'B'">
+    <!-- show 16 -->
     <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID15)" v-bind:src="poster15">
-              </div>
-    <p><strong>Title: </strong>{{ title15 }}</p>
-    <p><strong>Overview: </strong>{{ overview15 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate15 }}</p>
-    <p><strong>Score: </strong>{{ vote15 }}</p>
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID15)" v-bind:src="poster15" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title15 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview15 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate15 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID16)" v-bind:src="poster16">
-              </div>
-    <p><strong>Title: </strong>{{ title16 }}</p>
-    <p><strong>Overview: </strong>{{ overview16 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate16 }}</p>
-    <p><strong>Score: </strong>{{ vote16 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz15" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 17 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID16)" v-bind:src="poster16" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title16 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview16 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate16 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID17)" v-bind:src="poster17">
-              </div>
-    <p><strong>Title: </strong>{{ title17 }}</p>
-    <p><strong>Overview: </strong>{{ overview17 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate17 }}</p>
-    <p><strong>Score: </strong>{{ vote17 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz16" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show18 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID17)" v-bind:src="poster17" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title17 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview17 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate17 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID18)" v-bind:src="poster18">
-              </div>
-    <p><strong>Title: </strong>{{ title18 }}</p>
-    <p><strong>Overview: </strong>{{ overview18 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate18 }}</p>
-    <p><strong>Score: </strong>{{ vote18 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz17" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show19 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID18)" v-bind:src="poster18" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title18 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview18 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate18 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  <section class="hero is-medium is-link">
-    <div class="hero-body">
-    <div class="column is-3">
-                  <img  v-on:dblclick="moreInfo(movieID19)" v-bind:src="poster19">
-              </div>
-    <p><strong>Title: </strong>{{ title19 }}</p>
-    <p><strong>Overview: </strong>{{ overview19 }}</p>
-    <p><strong>Release Date: </strong>{{ releaseDate19 }}</p>
-    <p><strong>Score: </strong>{{ vote19 }}</p>
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz18" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+<!-- show 20 -->
+<section class="hero is-medium is-link">
+  <div class="hero-body">
+    <div id ="info">
+  <div class="column is-3">
+                <img class="is-clickable" v-on:dblclick="moreInfo(movieID19)" v-bind:src="poster19" >
+            </div>
+ 
+  <p><strong>Title: </strong>{{ title19 }}</p>
+  <p><br></p>
+  <p><strong>Overview: </strong>{{ overview19 }}</p>
+  <p><br></p>
+  <p><strong>Release Date: </strong>{{ releaseDate19 }}</p>
+  <p><br></p>
 
-    </div>
-  </section>
-  
+  <div class ="columns">
+    <p><strong>Score: </strong></p>
+  <div class="field is-horizontal" v-for="i in starz19" :key="i">
+  <p><img id="stars"  v-bind:src="'star.png'"></p>
+</div>
+  </div>
+  </div>
+</div>
+</section>
+    
   </div>
   <div v-else>
     <p>Hit the Button to see more!</p>
@@ -285,6 +538,8 @@
   </template>
 
   <script>
+
+
 export default {
   name: "PopularPage",
   data(){
@@ -299,6 +554,8 @@ export default {
     releaseDate: "",
     vote: "",
     movieID:"",
+    star: "",
+    
     //position2
     title1:"",
     overview1:"",
@@ -437,6 +694,7 @@ export default {
     }
   },
   async mounted(){
+    
     //Has 19 values in fetch
     const res = await fetch("https://api.themoviedb.org/3/trending/all/day?api_key=b9dfda1d995db256a3b3ae948d044866")
     const trendingInfo = await res.json();
@@ -449,7 +707,11 @@ export default {
     this.releaseDate = trendingInfo.results[0].release_date
     this.vote = trendingInfo.results[0].vote_average
     this.movieID = trendingInfo.results[0].id
+    this.starz = parseInt(this.vote);
+    console.log(this.vote);
     console.log(this.title);
+    this.star = "star.jpg"
+    
 
     //trending 2
     this.title1 = trendingInfo.results[1].title;
@@ -458,6 +720,7 @@ export default {
     this.releaseDate1 = trendingInfo.results[1].release_date
     this.vote1 = trendingInfo.results[1].vote_average
     this.movieID1 = trendingInfo.results[1].id
+    this.starz1= parseInt(this.vote1);
 
 
 
@@ -468,6 +731,7 @@ export default {
     this.releaseDate2 = trendingInfo.results[2].release_date
     this.vote2 = trendingInfo.results[2].vote_average
     this.movieID2 = trendingInfo.results[2].id
+    this.starz2= parseInt(this.vote2);
 
 
      //trending4 
@@ -477,6 +741,7 @@ export default {
     this.releaseDate3 = trendingInfo.results[3].release_date
     this.vote3 = trendingInfo.results[3].vote_average
     this.movieID3 = trendingInfo.results[3].id
+    this.starz3= parseInt(this.vote3);
 
 
     //trending5
@@ -486,6 +751,7 @@ export default {
     this.releaseDate4 = trendingInfo.results[4].release_date
     this.vote4 = trendingInfo.results[4].vote_average
     this.movieID4 = trendingInfo.results[4].id
+    this.starz4= parseInt(this.vote4);
 
 
     //trending6
@@ -495,6 +761,7 @@ export default {
     this.releaseDate5 = trendingInfo.results[5].release_date
     this.vote5 = trendingInfo.results[5].vote_average
     this.movieID5 = trendingInfo.results[5].id
+    this.starz5= parseInt(this.vote5);
 
 
     //trending7
@@ -504,6 +771,7 @@ export default {
     this.releaseDate6 = trendingInfo.results[6].release_date
     this.vote6 = trendingInfo.results[6].vote_average
     this.movieID6 = trendingInfo.results[6].id
+    this.starz6= parseInt(this.vote6);
 
 
     //trending8
@@ -513,6 +781,7 @@ export default {
     this.releaseDate7 = trendingInfo.results[7].release_date
     this.vote7 = trendingInfo.results[7].vote_average
     this.movieID7 = trendingInfo.results[7].id
+    this.starz7= parseInt(this.vote7);
 
 
     //trending9
@@ -522,6 +791,7 @@ export default {
     this.releaseDate8 = trendingInfo.results[8].release_date
     this.vote8 = trendingInfo.results[8].vote_average
     this.movieID8 = trendingInfo.results[8].id
+    this.starz8= parseInt(this.vote8);
 
 
     //trending10
@@ -531,6 +801,7 @@ export default {
     this.releaseDate9 = trendingInfo.results[9].release_date
     this.vote9 = trendingInfo.results[9].vote_average
     this.movieID9 = trendingInfo.results[9].id
+    this.starz9= parseInt(this.vote9);
 
     //trending11
     this.title10 = trendingInfo.results[10].title;
@@ -539,6 +810,7 @@ export default {
     this.releaseDate10 = trendingInfo.results[10].release_date
     this.vote10 = trendingInfo.results[10].vote_average
     this.movieID10 = trendingInfo.results[10].id
+    this.starz10= parseInt(this.vote10);
     
     //trending12
     this.title11 = trendingInfo.results[11].title;
@@ -547,6 +819,7 @@ export default {
     this.releaseDate11 = trendingInfo.results[11].release_date
     this.vote11 = trendingInfo.results[11].vote_average
     this.movieID11 = trendingInfo.results[11].id
+    this.starz11= parseInt(this.vote11);
 
     //trending13
     this.title12 = trendingInfo.results[12].title;
@@ -555,6 +828,7 @@ export default {
     this.releaseDate12 = trendingInfo.results[12].release_date
     this.vote12 = trendingInfo.results[12].vote_average
     this.movieID12 = trendingInfo.results[12].id
+    this.starz12= parseInt(this.vote12);
 
     //trending14
     this.title13 = trendingInfo.results[13].title;
@@ -563,6 +837,7 @@ export default {
     this.releaseDate13 = trendingInfo.results[13].release_date
     this.vote13 = trendingInfo.results[13].vote_average
     this.movieID13 = trendingInfo.results[13].id
+    this.starz13= parseInt(this.vote13);
 
     //trending15
     this.title14 = trendingInfo.results[14].title;
@@ -571,6 +846,7 @@ export default {
     this.releaseDate14 = trendingInfo.results[14].release_date
     this.vote14 = trendingInfo.results[14].vote_average
     this.movieID14 = trendingInfo.results[14].id
+    this.starz14= parseInt(this.vote14);
 
     //trending16
     this.title15 = trendingInfo.results[15].title;
@@ -579,6 +855,7 @@ export default {
     this.releaseDate15 = trendingInfo.results[15].release_date
     this.vote15 = trendingInfo.results[15].vote_average
     this.movieID15 = trendingInfo.results[15].id
+    this.starz15= parseInt(this.vote15);
 
     //trending17
     this.title16 = trendingInfo.results[16].title;
@@ -587,6 +864,7 @@ export default {
     this.releaseDate16 = trendingInfo.results[16].release_date
     this.vote16 = trendingInfo.results[16].vote_average
     this.movieID16 = trendingInfo.results[16].id
+    this.starz16= parseInt(this.vote16);
 
     //trending18
     this.title17 = trendingInfo.results[17].title;
@@ -595,6 +873,7 @@ export default {
     this.releaseDate17 = trendingInfo.results[17].release_date
     this.vote17 = trendingInfo.results[17].vote_average
     this.movieID17 = trendingInfo.results[17].id
+    this.starz17= parseInt(this.vote17);
 
     //trending19
     this.title18 = trendingInfo.results[18].title;
@@ -603,6 +882,7 @@ export default {
     this.releaseDate18 = trendingInfo.results[18].release_date
     this.vote18 = trendingInfo.results[18].vote_average
     this.movieID18 = trendingInfo.results[18].id
+    this.starz18= parseInt(this.vote18);
 
     //trending20
     this.title19 = trendingInfo.results[19].title;
@@ -611,6 +891,7 @@ export default {
     this.releaseDate19 = trendingInfo.results[19].release_date
     this.vote19 = trendingInfo.results[19].vote_average
     this.movieID19 = trendingInfo.results[19].id
+    this.starz19= parseInt(this.vote19);
 
 
 
@@ -653,3 +934,14 @@ export default {
 }
 
 </script>
+
+<style>
+ #stars{
+  width: 25px;
+  height: 25px;
+ }
+ #columns{
+  padding-top: 50px;
+ }
+
+</style>

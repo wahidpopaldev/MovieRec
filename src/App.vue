@@ -17,18 +17,13 @@
 
       <div class="navbar-menu is-dark" id="nav-links">
         <div class="navbar-start">
-          <a class="navbar-item" @click="pageMode = 'NowPlaying'"
-            >Now Playing</a
-          >
-          <!-- <a class="navbar-item" @click="pageMode = 'RatingPage'">People</a> -->
-          <a class="navbar-item" @click="pageMode = 'PopularPage'"
-            >Popular Movies Page</a
-          >
-          <a class="navbar-item" @click="pageMode = 'Genres'">Genres</a>
+          <a class="navbar-item" @click="pageMode = 'ProfilePage'">My Profile</a>
+          <a class="navbar-item" @click="pageMode = 'NowPlaying'">Now Playing</a>
+          <a class="navbar-item" @click="pageMode = 'PopularPage'">Popular Movies Page</a>
+          <a class="navbar-item" @click="pageMode = 'SortPage'">Highest Rated Movies</a>
+          <a class="navbar-item" @click="pageMode = 'Genres'">Discover by Genres</a>
           <a class="navbar-item" @click="pageMode = 'Review'">Reviews</a>
           <a class="navbar-item" @click="pageMode = 'Search'">Search</a>
-          <a class="navbar-item" @click="pageMode = 'SortPage'">Sort Page</a>
-          <a class="navbar-item" @click="pageMode = 'ProfilePage'">My Profile</a>
         </div>
       </div>
     </nav>

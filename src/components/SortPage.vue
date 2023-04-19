@@ -15,7 +15,7 @@
                   <figure class="image is-2by3">
                     <img
                       :src="getImageUrl(movie.poster_path)"
-                      :alt="movie.title"
+                      :alt="movie.title" v-on:dblclick="moreInfo(movie.id)"
                     />
                   </figure>
                 </div>
@@ -59,6 +59,9 @@ export default {
           this.movies = data.results;
         })
         .catch((error) => console.error(error));
+    },
+    moreInfo(movieID){
+        this.$emit("selected", movieID);
     },
     getImageUrl(posterPath) {
       if (!posterPath) {

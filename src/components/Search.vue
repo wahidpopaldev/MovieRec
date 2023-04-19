@@ -49,13 +49,13 @@
 
     <!-- Page selector -->
     <table id="page-selector" class="table">
-      <td v-if="numPages > 0" id="p1" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[0] }}</td>
+      <td v-if="numPages > 0" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[0] }}</td>
       <td v-if="page > 3" class="is-unselectable">...</td>
-      <td v-if="numPages > 1" id="p2" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[1] }}</td>
-      <td v-if="numPages > 2" id="p3" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[2] }}</td>
-      <td v-if="numPages > 3" id="p4" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[3] }}</td>
+      <td v-if="numPages > 1" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[1] }}</td>
+      <td v-if="numPages > 2" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[2] }}</td>
+      <td v-if="numPages > 3" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[3] }}</td>
       <td v-if="page < numPages-2" class="is-unselectable">...</td>
-      <td v-if="numPages > 4" id="p5" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[4] }}</td>
+      <td v-if="numPages > 4" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[4] }}</td>
     </table>
   </div>
 </template>
@@ -114,7 +114,7 @@
       },
 
       
-      submitQuery(newQuery) {
+      async submitQuery(newQuery) {
         if(newQuery) this.page = '1';
         $('#query').blur();           // Remove cursor focus from input
 

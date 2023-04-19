@@ -45,15 +45,16 @@
             id="UpcomingDivider"
           >
             <div id="TitleCutOff">
-              <strong class="movieTitle" v-on:dblclick="moreInfo(movie.id)">{{
+              <strong class="movieTitle is-clickable" v-on:dblclick="moreInfo(movie.id)">{{
                 movie.title
               }}</strong>
-              <p>{{ movie.releaseDate }} | {{ movie.language }}</p>
+              <p>{{ movie.releaseDate }}&emsp;|&emsp;{{ movie.language }}</p>
             </div>
             <div class="columns" id="MovieDisplay">
               <div class="column is-5" id="testBorder">
                 <img
                   id="upcomingPoster"
+                  class="is-clickable"
                   v-on:dblclick="moreInfo(movie.id)"
                   v-bind:src="movie.poster"
                 />
@@ -76,16 +77,17 @@
             id="UpcomingDivider"
           >
             <div id="TitleCutOff">
-              <strong class="movieTitle" v-on:dblclick="moreInfo(movie.id)">{{
+              <strong class="movieTitle is-clickable" v-on:dblclick="moreInfo(movie.id)">{{
                 movie.title
               }}</strong>
-              <p>{{ movie.releaseDate }} | {{ movie.language }}</p>
+              <p>{{ movie.releaseDate }}&emsp;|&emsp;{{ movie.language }}</p>
             </div>
 
             <div class="columns" id="MovieDisplay">
               <div class="column is-5">
                 <img
                   id="upcomingPoster"
+                  class="is-clickable"
                   v-on:dblclick="moreInfo(movie.id)"
                   v-bind:src="movie.poster"
                 />
@@ -103,50 +105,18 @@
       </div>
     </section>
 
-    <section v-if="showResults">
-      <table class="gameboard is-pulled-right">
-        <tr>
-          <td v-on:click="changePage(1)">
-            <strong v-if="page == 1">1</strong>
-            <div v-else>1</div>
-          </td>
-          <td v-on:click="changePage(2)">
-            <strong v-if="page == 2">2</strong>
-            <div v-else>2</div>
-          </td>
-          <td v-on:click="changePage(3)">
-            <strong v-if="page == 3">3</strong>
-            <div v-else>3</div>
-          </td>
-          <td v-on:click="changePage(4)">
-            <strong v-if="page == 4">4</strong>
-            <div v-else>4</div>
-          </td>
-          <td v-on:click="changePage(5)">
-            <strong v-if="page == 5">5</strong>
-            <div v-else>5</div>
-          </td>
-          <td v-on:click="changePage(6)">
-            <strong v-if="page == 6">6</strong>
-            <div v-else>6</div>
-          </td>
-          <td v-on:click="changePage(7)">
-            <strong v-if="page == 7">7</strong>
-            <div v-else>7</div>
-          </td>
-          <td v-on:click="changePage(8)">
-            <strong v-if="page == 8">8</strong>
-            <div v-else>8</div>
-          </td>
-          <td v-on:click="changePage(9)">
-            <strong v-if="page == 9">9</strong>
-            <div v-else>9</div>
-          </td>
-        </tr>
-      </table>
-    </section>
+    <table id="page-selector" class="table">
+        <td v-if="numPages > 0" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[0] }}</td>
+        <td v-if="page > 3" class="is-unselectable">...</td>
+        <td v-if="numPages > 1" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[1] }}</td>
+        <td v-if="numPages > 2" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[2] }}</td>
+        <td v-if="numPages > 3" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[3] }}</td>
+        <td v-if="page < numPages-2" class="is-unselectable">...</td>
+        <td v-if="numPages > 4" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[4] }}</td>
+    </table> 
   </section>
 </template>
+
 
 <script>
 import $ from "jquery";
@@ -161,7 +131,9 @@ export default {
       showResults: false,
       foundMovies: [],
       foundMovies2: [],
-      page: 1,
+      page: '1',
+      numPages: 0,
+      pages: [1, 2, 3, 4, 5]
     };
   },
   async mounted() {
@@ -172,11 +144,35 @@ export default {
     this.genreList = genreInfo.genres;
   },
   methods: {
-    changePage(index) {
-      console.log(index);
-      this.page = index;
-      this.loadRelatedMovies();
+    loadPage(newPage) {
+        if(newPage === this.page)
+            return;
+
+        if(newPage < 4)
+            this.pages = [1, 2, 3, 4, this.numPages];
+        else if(newPage > this.numPages-3)
+            this.pages = [1, this.numPages-3, this.numPages-2, this.numPages-1, this.numPages]
+        else
+            this.pages = [1, newPage-1, newPage, Number(newPage)+1, this.numPages];
+
+        this.page = newPage;
+        this.loadRelatedMovies();
+        window.scrollTo(0, 0);
     },
+
+    updateSelectedPage() {
+        $('.selected-page').removeClass('selected-page').addClass('is-clickable');
+
+        let cells = $('#page-selector').children();
+        for(let i=0; i<cells.length; i++) {
+            let cell = $(cells[i]);
+            if(parseInt(cell.html()) == this.page) {
+                cell.removeClass('is-clickable').addClass('selected-page');
+                break;
+            }
+        }
+    },
+
     buttonSelectGenre() {
       this.currentGenreName = $("#location").val();
       let genreInfo = this.genreList.filter(
@@ -187,34 +183,43 @@ export default {
       this.showResults = true;
       this.page = 1;
     },
+
     moreInfo(movieID) {
       this.$emit("selected", movieID);
     },
+
     async loadRelatedMovies() {
-      const res = await fetch(
-        "https://api.themoviedb.org/3/discover/movie?api_key=b9dfda1d995db256a3b3ae948d044866&with_genres=" +
-          this.currentGenreID +
-          "&page=" +
-          this.page
+      fetch("https://api.themoviedb.org/3/discover/movie?" +
+            "api_key=b9dfda1d995db256a3b3ae948d044866" +
+            `&with_genres=${this.currentGenreID}` +
+            `&page=${this.page}`)
+        .then ((resp)  => resp.json())
+        .then ((data)  => this.displayMovies(data))
+        .then (()      => this.updateSelectedPage())
+        .catch((error) => console.log(error)
       );
-      const searchByGenre = await res.json();
+    },
+
+    displayMovies(data) {
       this.foundMovies = [];
       this.foundMovies2 = [];
+      this.numPages = Math.min(500, data.total_pages);
+      this.pages[4] = this.numPages;
 
       for (let i = 0; i < 10; i++) {
         this.foundMovies.push({
-          id: searchByGenre.results[i].id,
-          title: searchByGenre.results[i].title,
-          language: searchByGenre.results[i].original_language,
-          description: searchByGenre.results[i].overview,
-          genre_id: searchByGenre.results[i].genre_ids,
+          id: data.results[i].id,
+          title: data.results[i].title,
+          language: data.results[i].original_language,
+          description: data.results[i].overview,
+          genre_id: data.results[i].genre_ids,
           genreList: [],
-          releaseDate: searchByGenre.results[i].release_date,
-          score: searchByGenre.results[i].vote_average,
-          popularity: searchByGenre.results[i].popularity,
+          releaseDate: data.results[i].release_date,
+          score: data.results[i].vote_average,
+          popularity: data.results[i].popularity,
           poster:
             "https://image.tmdb.org/t/p/original/" +
-            searchByGenre.results[i].poster_path,
+            data.results[i].poster_path,
         });
 
         for (let j = 0; j < this.foundMovies[i].genre_id.length; j++) {
@@ -232,18 +237,18 @@ export default {
 
       for (let i = 10; i < 20; i++) {
         this.foundMovies2.push({
-          id: searchByGenre.results[i].id,
-          title: searchByGenre.results[i].title,
-          language: searchByGenre.results[i].original_language,
-          description: searchByGenre.results[i].overview,
-          genre_id: searchByGenre.results[i].genre_ids,
+          id: data.results[i].id,
+          title: data.results[i].title,
+          language: data.results[i].original_language,
+          description: data.results[i].overview,
+          genre_id: data.results[i].genre_ids,
           genreList: [],
-          releaseDate: searchByGenre.results[i].release_date,
-          score: searchByGenre.results[i].vote_average,
-          popularity: searchByGenre.results[i].popularity,
+          releaseDate: data.results[i].release_date,
+          score: data.results[i].vote_average,
+          popularity: data.results[i].popularity,
           poster:
             "https://image.tmdb.org/t/p/original/" +
-            searchByGenre.results[i].poster_path,
+            data.results[i].poster_path,
         });
 
         for (let j = 0; j < this.foundMovies2[i - 10].genre_id.length; j++) {
@@ -277,5 +282,14 @@ table tr td {
 
 td:hover {
   background-color: #f2f2f2;
+}
+
+#page-selector {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.selected-page {
+  font-weight: bold;
 }
 </style>

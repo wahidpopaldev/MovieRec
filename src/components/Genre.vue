@@ -2,7 +2,7 @@
   <section id="UpcomingMovie">
     <section>
       <div id="underline">
-        <strong id="UpcomingTitle">Search by Genre</strong>
+        <strong id="UpcomingTitle">Discover Movies by Genre</strong>
         <div><strong>Currently Searching: </strong> {{ currentGenreName }}</div>
         <div class="field is-horizontal" id="SelectGenre">
           <div class="field-label">

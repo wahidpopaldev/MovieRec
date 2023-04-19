@@ -50,9 +50,13 @@
     </div>
 
     
-    <h1><strong class="has-text-info" id="movie_list_header">My Movie List</strong></h1><br>
-    <div v-for="(movie, index) in movieList" v-bind:key="index" id="movie_list">
-        <img v-bind:src="movie.poster" v-on:click="moreInfo(movie.id)" id="poster">
+    <h1><strong class="has-text-info" id="movie_list_header">My Movie List ❤</strong></h1><br>
+    <div class="container is-fluid has-background-dark">
+        <div class="columns is-multiline">
+            <div v-for="(movie, index) in movieList" v-bind:key="index" id="movie_list">
+                <img v-bind:src="movie.poster" v-on:click="moreInfo(movie.id)" id="poster">
+            </div>
+        </div>
     </div>
      
 
@@ -88,7 +92,7 @@
             this.title = movieInfo.results[0].title;
     
             console.log(this.title);
-            for(let i = 0; i < 5; i++){
+            for(let i = 0; i < 10; i++){
                 this.movieList.push({id:movieInfo.results[i].id, title: movieInfo.results[i].title, poster: "https://image.tmdb.org/t/p/original/"+movieInfo.results[i].poster_path});
             }
         },
@@ -177,8 +181,10 @@
         font-size: 30px;
     }
     #movie_list{
-        margin-left: 4rem;
+        margin-left: 3rem;
+        margin-right: 4rem;
         margin-bottom: 4rem;
+        margin-top: 4rem;
     }
     #poster_border{
         margin-right: 4rem;
@@ -186,9 +192,10 @@
     #poster{
         height: 20rem;
         width: 15rem;
+        border: 4px solid rgb(50, 134, 230);
     }
     #poster:hover{
-        border: 4px solid rgb(50, 134, 230);
+        border: 4px solid rgb(255, 255, 255);
     }
 
   </style>

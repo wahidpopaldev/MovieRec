@@ -6,17 +6,18 @@
           <h1 class="title">Top 20 Rated Movies</h1>
           <div class="columns is-multiline">
             <div
-              v-for="movie in movies"
+              v-for="movie in sortedMovies"
               :key="movie.id"
               class="column is-one-fifth"
             >
               <div class="card">
-                <div class="card-image">
+                <div class="card-image" @click="showDetails(movie.id)">
                   <figure class="image is-2by3">
                     <img
                       :src="getImageUrl(movie.poster_path)"
-                      :alt="movie.title" v-on:dblclick="moreInfo(movie.id)"
+                      :alt="movie.title"
                     />
+                    <div class="rating">{{ movie.vote_average }}</div>
                   </figure>
                 </div>
                 <div class="card-content">
@@ -57,11 +58,9 @@ export default {
         .then((response) => response.json())
         .then((data) => {
           this.movies = data.results;
+          this.sortMovies();
         })
         .catch((error) => console.error(error));
-    },
-    moreInfo(movieID){
-        this.$emit("selected", movieID);
     },
     getImageUrl(posterPath) {
       if (!posterPath) {
@@ -69,6 +68,95 @@ export default {
       }
       return `https://image.tmdb.org/t/p/w500${posterPath}`;
     },
+    sortMovies() {
+      this.movies.sort((a, b) => b.vote_average - a.vote_average);
+    },
+    showDetails(id) {
+      // make a request to get movie details using the movie id
+      fetch(`${this.baseUrl}/movie/${id}?api_key=${this.apiKey}&language=en-US`)
+        .then((response) => response.json())
+        .then((data) => {
+          // display the movie details using an alert or a modal
+          alert(
+            `Title: ${data.title}\nRelease Date: ${data.release_date}\nOverview: ${data.overview}`
+          );
+        })
+        .catch((error) => console.error(error));
+    },
+  },
+  computed: {
+    sortedMovies() {
+      return this.movies;
+    },
   },
 };
 </script>
+
+<style scoped>
+.rating {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #fff;
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 3px rgba(10, 10, 10, 0.1);
+}
+
+.card-image {
+  position: relative;
+  display: block;
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.2s ease-out;
+}
+
+.card-image:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+.card-content .media-content {
+  margin-bottom: 0.5rem;
+}
+
+.card-content .title {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.card-content .subtitle {
+  font-size: 1rem;
+  color: #666;
+}
+
+.card-content .content {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 4.2rem;
+}
+
+.card-content .content:hover {
+  max-height: none;
+}
+</style>
+

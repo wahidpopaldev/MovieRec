@@ -34,8 +34,7 @@
           <h2>Reviews</h2>
           <ul>
             <li v-for="review in reviews" :key="review.id">
-              <p><strong>{{ review.name }}</strong></p>
-              <p> {{ review.moviename}}</p>
+              <p><strong>{{ review.Name }}  {{ review.moviename}}</strong></p>
               <p> {{ review.Review}}</p>
             </li>
           </ul>

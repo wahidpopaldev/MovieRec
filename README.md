@@ -1,5 +1,7 @@
 # MovieRec.com
 
+## Intall Instructions
+
 #### 1. Place files into desired directory
 #### 2. Navigate teriminal to directory with files 
 

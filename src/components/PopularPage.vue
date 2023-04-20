@@ -1,4 +1,5 @@
 <template>
+<!-- https://vuejs.org/guide/essentials/conditional.html#v-if used for referencing the v-if functions -->
     <section id="PopularPage">
       <section class = "hero is-dark">
       </section>

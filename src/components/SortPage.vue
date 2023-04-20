@@ -11,7 +11,7 @@
               class="column is-one-fifth"
             >
               <div class="card">
-                <div class="card-image" @click="showDetails(movie.id)">
+                <div class="card-image" @click="moreInfo(movie.id)">
                   <figure class="image is-2by3">
                     <img
                       :src="getImageUrl(movie.poster_path)"
@@ -82,6 +82,9 @@ export default {
           );
         })
         .catch((error) => console.error(error));
+    },
+    moreInfo(movieID){
+        this.$emit("selected", movieID);
     },
   },
   computed: {

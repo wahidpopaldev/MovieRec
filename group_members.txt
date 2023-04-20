@@ -3,7 +3,7 @@ Name - Student ID - Github Name
 Wahid Popal - 100780969 - Wahid-Popal
 Andre Alix - 100787216 - PotatoTimz
 Okeke Ebubechukwu - 100784002 - ebube52
-Mitch Notle - 100784218 - mitchnolte
+Mitch Nolte - 100784218 - mitchnolte
 David Dickson - 100784459 - David-A-DavidD
 Lirusan Rajkumar - 100703185 - lirusanrajkumar
 

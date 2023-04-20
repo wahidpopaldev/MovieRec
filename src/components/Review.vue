@@ -8,9 +8,15 @@
         <h2 class="title">Add a Review</h2>
         <form @submit.prevent="submitReview">
           <div class="field">
-            <label class="label">name</label>
+            <label class="label">Name</label>
             <div class="control">
               <textarea v-model="Name" class="textarea" required></textarea>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label"> Movie name</label>
+            <div class="control">
+              <textarea v-model="moviename" class="textarea" required></textarea>
             </div>
           </div>
           <div class="field">
@@ -29,6 +35,7 @@
           <ul>
             <li v-for="review in reviews" :key="review.id">
               <p><strong>{{ review.name }}</strong></p>
+              <p> {{ review.moviename}}</p>
               <p> {{ review.Review}}</p>
             </li>
           </ul>
@@ -45,6 +52,7 @@ export default {
   data() {
     return {
       Name: "",
+      moviename:"",
       Review: "",
       reviews: [],
     };
@@ -54,10 +62,12 @@ export default {
       if (this.Name  && this.Review) {
         const review = {
           Name: this.Name,
+          moviename: this.moviename,
           Review: this.Review,
         };
         this.reviews.push(review);
         this.Name = "";
+        this.moviename = "";
         this.Review = "";
       }
     },

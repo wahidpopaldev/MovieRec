@@ -16,10 +16,7 @@ npm run serve
 ```
 
 
-//API for the movies https://developers.themoviedb.org/3/getting-started/introduction
-
-//for the star image link
-https://www.vecteezy.com/vector-art/4057706-gold-star-decoration
-
-//for the silhouette image
-https://freesvg.org/persongeneric
+## References
+* Movie database API https://developers.themoviedb.org/3/getting-started/introduction
+* Star image https://www.vecteezy.com/vector-art/4057706-gold-star-decoration
+* Silhouette image https://freesvg.org/persongeneric

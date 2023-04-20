@@ -1,4 +1,4 @@
-# groupproject2
+# MovieRec.com
 
 ## Project setup
 ```

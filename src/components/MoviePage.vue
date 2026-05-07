@@ -1,401 +1,484 @@
 <template>
-  <section id="MovieInfo">
-    <section class = "hero is-dark">
-      <div id="MoviePage" :style='{backgroundImage: `url(${background})`}' >
-          <h1 class="is-1 white has-text-white" id="movieTitle">{{ title }}</h1>
-          <h2 class = "is-4 has-text-white	" id="movieTagline">{{ subline }}</h2>
-          <div class="columns">
-              <div class="column is-3">
-                  <img id="movieposter" v-bind:src="poster">
-              </div>
-              <div class="column has-text-white" id="info">
-                  <p><strong>Release Date: </strong>{{ date }}</p>
-                  <p><strong>Primary Language: </strong>{{ language }}</p>
-                  <p><strong>Status: </strong>{{ status }}</p>
-                  <p><strong>Production Company: </strong>{{ company }}</p>
-                  <p><strong>Budget: </strong>${{ budget }} USD</p>
-                  <p><strong>Revenue: </strong>${{ revenue }} USD</p>
-                  <p><strong>Genres: </strong>{{ genre }}</p>
-                  <br><br>
-                  <p>{{ description }}</p>
-                  <br><br>
+  <section class="movie-page">
+    <p v-if="loading" class="status-text">Loading movie details...</p>
+    <p v-else-if="errorMessage" class="error-text">{{ errorMessage }}</p>
 
-                  <div class="field is-horizontal" id="bars">
-                      <div class="field-label">
-                          <label><strong>Score</strong></label>
-                      </div>
-                      <div class="field-body">
-                          <div class="field">
-                            <svg height="35" width="700">
-                              <rect v-bind:width="score/10*700" height="35" fill="green"/>
-                              <text y="25" x ="10" fill="white">{{ round(score) }}</text>
-                            </svg>
-                          </div>
-                      </div>
-                  </div> 
+    <div v-else>
+      <div class="hero-section" :style="{ backgroundImage: `url(${background})` }">
+        <div class="hero-overlay">
+          <div class="container hero-grid">
+            <img class="main-poster" :src="poster" :alt="title" />
 
-                  <div class="field is-horizontal " id="bars">
-                      <div class="field-label">
-                          <label><strong>Trend Score</strong></label>
-                      </div>
-                      <div class="field-body">
-                          <div class="field">
-                            <svg height="100" width="700">
-                              <rect v-bind:width="trendScore/1000*700" height="35" fill="yellow"/>
-                              <text y="25" x ="10" fill="white">{{ round(trendScore) }}</text>
-                            </svg>
-                          </div>
-                      </div>
-                  </div> 
+            <div class="movie-details">
+              <h1>{{ title }}</h1>
+              <p v-if="subline" class="tagline">{{ subline }}</p>
 
-              </div>
-          </div>
-      </div>
-    </section>
-
-    <section class = "hero" id="CastandCrew">
-      <div class="columns">
-
-        <div class="column is-3">
-          <h1 class="title is-1"> Cast</h1>
-          <div v-for="(cast, index) in castList" v-bind:key="index">
-            <div class="columns">
-
-              <div class="column is-4 devider">
-                <img id="actorpicture" class="is-clickable" v-bind:src="cast.picture" v-on:click="personInfo(cast.spot)">
+              <div class="meta-grid">
+                <div><span>Release Date</span><strong>{{ date }}</strong></div>
+                <div><span>Language</span><strong>{{ language }}</strong></div>
+                <div><span>Status</span><strong>{{ status }}</strong></div>
+                <div><span>Runtime</span><strong>{{ runtime }} min</strong></div>
+                <div><span>Company</span><strong>{{ company }}</strong></div>
+                <div><span>Budget</span><strong>${{ formatMoney(budget) }}</strong></div>
+                <div><span>Revenue</span><strong>${{ formatMoney(revenue) }}</strong></div>
               </div>
 
-              <div class="column is-half">
-                <p><strong>Name: </strong> {{ cast.name }}</p>
-                <p><strong>Playing: </strong> {{ cast.character }}</p>
+              <p class="genres"><strong>Genres:</strong> {{ genre }}</p>
+              <p class="description">{{ description }}</p>
+
+              <div class="score-box">
+                <div>
+                  <span>Score</span>
+                  <strong>⭐ {{ formatRating(score) }}</strong>
+                </div>
+                <div>
+                  <span>Trend Score</span>
+                  <strong>{{ formatRating(trendScore) }}</strong>
+                </div>
               </div>
-
-            <br><br>
-            </div>
-          </div>
-        </div>     
-
-        <div class="column is-3 devider">
-          <h1 class="title is-1"> Crew</h1>
-          <div v-for="(crew, index) in crewList" v-bind:key="index">
-            <div class="columns">
-
-              <div class="column is-4">
-                  <img id="actorpicture" class="is-clickable" v-bind:src="crew.picture" v-on:click="personInfoCrew(crew.id)">
-              </div>
-
-              <div class="column is-half">
-                <p><strong>Name: </strong> {{ crew.name }}</p>
-                <p><strong>Job: </strong> {{ crew.job }}</p>
-              </div>
-              
-            <br><br>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="column devider">
-          <h1 class="title is-1"> Reccomendations</h1>
-          <div v-for="(reccomendation, index) in reccomandationList" v-bind:key="index">
-            <div class="columns">
+      <!-- Cast, crew, and recommendations all stay clickable. -->
+      <div class="container content-grid">
+        <section class="panel">
+          <h2>Cast</h2>
 
-              <div class="column is-4">
-                <img id="MoviePageRecPoster" class="is-clickable" v-bind:src="reccomendation.poster" v-on:click="changeMoviePage(reccomendation.id)">
-              </div>
-
-              <div class="column is-half">
-                <p id="reccomendationTitle"><strong>{{ reccomendation.name }}</strong></p>
-                <p>{{ reccomendation.description }}</p>
-                <p><Strong>Score: </Strong>{{ round(reccomendation.score) }}</p>
-                <p><Strong>Trend Score: </Strong>{{ round(reccomendation.popularity) }}</p>
-              </div>
-              
-            <br><br>
+          <div
+            v-for="cast in castList"
+            :key="cast.id"
+            class="person-row"
+            @click="openPerson(cast.id)"
+          >
+            <img :src="cast.picture" :alt="cast.name" />
+            <div>
+              <strong>{{ cast.name }}</strong>
+              <p>{{ cast.character }}</p>
             </div>
           </div>
-        </div>
+        </section>
 
+        <section class="panel">
+          <h2>Crew</h2>
+
+          <div
+            v-for="crew in crewList"
+            :key="crew.id + crew.job"
+            class="person-row"
+            @click="openPerson(crew.id)"
+          >
+            <img :src="crew.picture" :alt="crew.name" />
+            <div>
+              <strong>{{ crew.name }}</strong>
+              <p>{{ crew.job }}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel recommendations">
+          <h2>Recommendations</h2>
+
+          <p v-if="reccomandationList.length === 0" class="empty-text">
+            No recommendations available.
+          </p>
+
+          <div
+            v-for="movie in reccomandationList"
+            :key="movie.id"
+            class="recommendation-card"
+            @click="changeMoviePage(movie.id)"
+          >
+            <img :src="movie.poster" :alt="movie.name" />
+
+            <div>
+              <h3>{{ movie.name }}</h3>
+              <p>{{ movie.description }}</p>
+              <span>⭐ {{ formatRating(movie.score) }}</span>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </section>
-  <div v-if="pageMode == `RatingPage`">
-    <RatingPage/>
-  </div>
 </template>
 
 <script>
-  // import RatingPage from './RatingsPage.vue';
-  import $ from 'jquery';
-  console.log($("title")[0]);
+const FALLBACK_PROFILE =
+  "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png";
 
-  export default {
-    
-    name: 'MoviePage',
-    props: {
-      id: String
-    },
-    data() {
-      return {
-        movieID: this.id,
-        title: "", 
-        subline: "", 
-        background: "", 
-        poster: "", 
-        date: "", 
-        revenue : "", 
-        status : "", 
-        runtime: "", 
-        description : "",
-        trendScore: "",
-        score : "",
-        budget: "", 
-        homepage: "",
-        company : "", 
-        genre : "", 
-        language: "", 
-        castList: [],
-        crewList: [],
-        reccomandationList: [],
-        pageMode:"Home"
-      }
-    },
-    
-    async mounted(){
-      //Get Overall Data from the API
-      const res = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"?api_key=b9dfda1d995db256a3b3ae948d044866");
-      const movieInfo = await res.json();
-      this.title = movieInfo.title;
-      this.subline = movieInfo.tagline,
-      this.background = "https://image.tmdb.org/t/p/original/"+movieInfo.backdrop_path;
-      this.poster = "https://image.tmdb.org/t/p/original/"+movieInfo.poster_path;
-      this.date = movieInfo.release_date;
-      this.revenue = movieInfo.revenue;
-      this.status = movieInfo.status;
-      this.runtime = movieInfo.runtime;
-      this.description = movieInfo.overview;
-      this.score = movieInfo.vote_average;
-      this.budget = movieInfo.budget;
-      this.homepage = movieInfo.homepage;
-      this.company = movieInfo.production_companies[0].name;
-      this.trendScore = movieInfo.popularity;
-      this.language = movieInfo.original_language.toUpperCase();
-      for(let i = 0; i < movieInfo.genres.length; i++){
-          if(i != movieInfo.genres.length-1){
-              this.genre += movieInfo.genres[i].name +", ";
-          }
-          else{
-              this.genre += movieInfo.genres[i].name;
-          }
-      }
+export default {
+  name: "MoviePage",
 
-      const res2 = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"/credits?api_key=b9dfda1d995db256a3b3ae948d044866");
-      const castCrew = await res2.json();
+  props: {
+    id: String,
+  },
 
-      for(let i = 0; i < 10; i++){
-        this.castList.push({spot: i,name: castCrew.cast[i].name, character: castCrew.cast[i].character,id: castCrew.cast[i].id ,picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
-      }
+  data() {
+    return {
+      movieID: this.id,
+      title: "",
+      subline: "",
+      background: "",
+      poster: "",
+      date: "",
+      revenue: 0,
+      status: "",
+      runtime: "",
+      description: "",
+      trendScore: 0,
+      score: 0,
+      budget: 0,
+      company: "",
+      genre: "",
+      language: "",
+      castList: [],
+      crewList: [],
+      reccomandationList: [],
+      loading: true,
+      errorMessage: "",
+      apiKey: "b9dfda1d995db256a3b3ae948d044866",
+    };
+  },
 
-      // let index = 0;
-      //   for(let i = 0; i < 10; i++){
-      //     this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
-      //     index++;
+  mounted() {
+    this.loadMovie(this.movieID);
+  },
 
-      //   }
-      let previousName = "";
-      let index = 0;
-    
-      while(this.crewList.length != 10){
-        if(previousName === castCrew.crew[index].name){
-          this.crewList[this.crewList.length-1].job += ", "+castCrew.crew[index].job;
+  methods: {
+    // Loads the selected movie, then loads cast/crew and recommendations.
+    // Keeping this in one method makes it easy to refresh the page when a recommendation is clicked.
+    async loadMovie(id) {
+      this.loading = true;
+      this.errorMessage = "";
+      this.movieID = id;
+      this.castList = [];
+      this.crewList = [];
+      this.reccomandationList = [];
+
+      try {
+        const res = await fetch(
+          `https://api.themoviedb.org/3/movie/${this.movieID}?api_key=${this.apiKey}`
+        );
+
+        if (!res.ok) {
+          throw new Error("Could not load movie details.");
         }
-        else{
-          if(castCrew.crew[index].profile_path == null){
-            this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
-          }
-          else{
-            this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://image.tmdb.org/t/p/original/"+ castCrew.crew[index].profile_path});
-          }
-        }
-        previousName = castCrew.crew[index].name;
-        
-        index++;
-      }
 
-      const res3 = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"/recommendations?api_key=b9dfda1d995db256a3b3ae948d044866&page=1");
-      const reccomendations = await res3.json();
-      for(let i = 0; i < 4; i++){
-        this.reccomandationList.push({name: reccomendations.results[i].original_title, score: reccomendations.results[0].vote_average, poster: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].poster_path, description : reccomendations.results[i].overview, id: reccomendations.results[i].id, popularity : reccomendations.results[i].popularity});
-      }
-
-    },
-    methods:{
-      async changeMoviePage(id){
-        this.movieID = id;
-
-        //Get Overall Data from the API
-        const res = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"?api_key=b9dfda1d995db256a3b3ae948d044866");
         const movieInfo = await res.json();
-        this.title = movieInfo.title;
-        this.subline = movieInfo.tagline,
-        this.background = "https://image.tmdb.org/t/p/original/"+movieInfo.backdrop_path;
-        this.poster = "https://image.tmdb.org/t/p/original/"+movieInfo.poster_path;
-        this.date = movieInfo.release_date;
-        this.revenue = movieInfo.revenue;
-        this.status = movieInfo.status;
-        this.runtime = movieInfo.runtime;
-        this.description = movieInfo.overview;
-        this.score = movieInfo.vote_average;
-        this.budget = movieInfo.budget;
-        this.homepage = movieInfo.homepage;
-        this.trendScore = movieInfo.popularity;
-        this.company = movieInfo.production_companies[0].name;
-        this.language = movieInfo.original_language.toUpperCase();
-        for(let i = 0; i < movieInfo.genres.length; i++){
-            if(i != movieInfo.genres.length-1){
-                this.genre += movieInfo.genres[i].name +", ";
-            }
-            else{
-                this.genre += movieInfo.genres[i].name;
-            }
-        }
 
-        const res2 = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"/credits?api_key=b9dfda1d995db256a3b3ae948d044866");
-        const castCrew = await res2.json();
-        this.castList = [];
-        this.crewList = [];
-      
-        for(let i = 0; i < 10; i++){
-          // this.castList.push({name: castCrew.cast[i].name, character: castCrew.cast[i].character, picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
-          this.castList.push({spot: i,name: castCrew.cast[i].name, character: castCrew.cast[i].character,id: castCrew.cast[i].id ,picture: "https://image.tmdb.org/t/p/original/"+castCrew.cast[i].profile_path});
+        this.title = movieInfo.title || "Untitled Movie";
+        this.subline = movieInfo.tagline || "";
+        this.background = movieInfo.backdrop_path
+          ? `https://image.tmdb.org/t/p/original${movieInfo.backdrop_path}`
+          : "";
+        this.poster = movieInfo.poster_path
+          ? `https://image.tmdb.org/t/p/w500${movieInfo.poster_path}`
+          : "https://via.placeholder.com/500x750?text=No+Poster";
+        this.date = movieInfo.release_date || "N/A";
+        this.revenue = movieInfo.revenue || 0;
+        this.status = movieInfo.status || "N/A";
+        this.runtime = movieInfo.runtime || "N/A";
+        this.description = movieInfo.overview || "No description available.";
+        this.score = movieInfo.vote_average || 0;
+        this.budget = movieInfo.budget || 0;
+        this.company = movieInfo.production_companies?.[0]?.name || "N/A";
+        this.trendScore = movieInfo.popularity || 0;
+        this.language = movieInfo.original_language?.toUpperCase() || "N/A";
+        this.genre = movieInfo.genres?.map((genre) => genre.name).join(", ") || "N/A";
 
-        }
+        await this.loadCredits();
+        await this.loadRecommendations();
 
-        let previousName = "";
-        let index = 0;
-        // for(let i = 0; i < 10; i++){
-        //   this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
-        //   index++;
-
-        // }
-        while(this.crewList.length != 10){
-          if(previousName === castCrew.crew[index].name){
-            this.crewList[this.crewList.length-1].job += ", "+castCrew.crew[index].job;
-          }
-          else{
-            if(castCrew.crew[index].profile_path == null){
-              // this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
-              this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
-
-            }
-            else{
-              // this.crewList.push({name: castCrew.crew[index].name, job: castCrew.crew[index].job, picture: "https://image.tmdb.org/t/p/original/"+ castCrew.crew[index].profile_path});
-              this.crewList.push({spot: index,name: castCrew.crew[index].name, job: castCrew.crew[index].job, id: castCrew.crew[index].id, picture: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"});
-
-            }
-          }
-          previousName = castCrew.crew[index].name;
-          index++;
-        }
-        
-        
-        const res3 = await fetch("https://api.themoviedb.org/3/movie/"+this.movieID+"/recommendations?api_key=b9dfda1d995db256a3b3ae948d044866&page=1");
-        const reccomendations = await res3.json();
-        this.reccomandationList = [];
-
-        for(let i = 0; i < 4; i++){
-          this.reccomandationList.push({name: reccomendations.results[i].original_title, score: reccomendations.results[0].vote_average, poster: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].poster_path, backdrop: "https://image.tmdb.org/t/p/original/"+reccomendations.results[i].backdrop_path, description : reccomendations.results[i].overview, id: reccomendations.results[i].id, popularity : reccomendations.results[i].popularity});
-        }
-      },
-      round(value){
-        return Math.round(value *10) /10;
-      },
-
-      personInfo(i){
-       console.log(this.castList);
-        console.log("test");
-        this.$emit("selected",this.castList[i].id);
-      
-        
-      },
-      personInfoCrew(i){
-       console.log(i);
-        console.log("test");
-        this.$emit("selected",i);
-      
-        
-      },
-      
-     
+        window.scrollTo(0, 0);
+      } catch (error) {
+        console.error(error);
+        this.errorMessage = "Something went wrong while loading this movie.";
+      } finally {
+        this.loading = false;
+      }
     },
-   
-  }
+
+    // Loads cast and crew separately so the movie page stays clean and easy to follow.
+    async loadCredits() {
+      const creditsRes = await fetch(
+        `https://api.themoviedb.org/3/movie/${this.movieID}/credits?api_key=${this.apiKey}`
+      );
+      const castCrew = await creditsRes.json();
+
+      this.castList = (castCrew.cast || []).slice(0, 10).map((cast) => ({
+        id: cast.id,
+        name: cast.name || "Unknown",
+        character: cast.character || "Role unavailable",
+        picture: cast.profile_path
+          ? `https://image.tmdb.org/t/p/w185${cast.profile_path}`
+          : FALLBACK_PROFILE,
+      }));
+
+      this.crewList = (castCrew.crew || []).slice(0, 10).map((crew) => ({
+        id: crew.id,
+        name: crew.name || "Unknown",
+        job: crew.job || "Job unavailable",
+        picture: crew.profile_path
+          ? `https://image.tmdb.org/t/p/w185${crew.profile_path}`
+          : FALLBACK_PROFILE,
+      }));
+    },
+
+    // Loads movies recommended by TMDB based on the current movie.
+    async loadRecommendations() {
+      const recRes = await fetch(
+        `https://api.themoviedb.org/3/movie/${this.movieID}/recommendations?api_key=${this.apiKey}&page=1`
+      );
+      const recData = await recRes.json();
+
+      this.reccomandationList = (recData.results || []).slice(0, 4).map((movie) => ({
+        id: movie.id,
+        name: movie.title || movie.original_title || "Untitled Movie",
+        score: movie.vote_average || 0,
+        poster: movie.poster_path
+          ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+          : "https://via.placeholder.com/500x750?text=No+Poster",
+        description: movie.overview || "No description available.",
+      }));
+    },
+
+    // Opens a recommended movie on the same movie details page.
+    changeMoviePage(id) {
+      this.loadMovie(id);
+    },
+
+    // Opens the person details page. App.vue handles the actual page switch.
+    openPerson(personID) {
+      this.$emit("selected", personID);
+    },
+
+    // Formats ratings consistently across the app.
+    formatRating(value) {
+      return Number(value || 0).toFixed(1);
+    },
+
+    // Makes large money numbers easier to read.
+    formatMoney(value) {
+      return Number(value || 0).toLocaleString();
+    },
+  },
+};
 </script>
 
-<style >
-
-#movieTitle, #movieTagline, #movieposter{
-  margin-left: 100px;
+<style scoped>
+.movie-page {
+  background: #303030;
+  min-height: 100vh;
 }
 
-#movieTitle{
-  padding-top: 30px;
-  font-size: 60px;
-  font-weight: 500;
+.status-text,
+.error-text {
+  padding: 50px 20px;
+  max-width: 1150px;
+  margin: 0 auto;
+  color: #cbd5e1;
 }
 
-#movieTagline{
-  font-size: 20px;
-  font-style: italic;
-  padding-bottom: 10px;
+.error-text {
+  color: #fca5a5;
 }
 
-#movieposter{
-  text-align: center;
-  display: block;
-  width: 300px;
-  height: 500px;
-  margin-right: auto;
-  padding-bottom: 30px;
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
 }
 
-#info >*{
-  margin-right: 20px;
+.hero-section {
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(17, 24, 39, 0.96),
+    rgba(17, 24, 39, 0.84),
+    rgba(17, 24, 39, 0.65)
+  );
+  padding: 50px 20px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.main-poster {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.movie-details {
   color: white;
-  font-size: 22px;
-  margin-left: 50px;
 }
 
-#reccomendationTitle{
-  font-size: 22px;
+.movie-details h1 {
+  font-size: 2.4rem;
+  font-weight: bold;
+  margin-bottom: 8px;
 }
 
-#CastandCrew{
-  padding-left: 150px;
-  padding-top: 20px;
+.tagline {
+  color: #cbd5e1;
+  font-style: italic;
+  margin-bottom: 22px;
 }
 
-#actorpicture{
-  height: 124px;
-  width: 100px;
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-#MovieScale{
-  margin-right: 100px;
+.meta-grid div,
+.score-box div {
+  background: #1f2937;
+  border-radius: 12px;
+  padding: 14px;
 }
 
-#MoviePage >*{
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+.meta-grid span,
+.score-box span {
+  display: block;
+  color: #93c5fd;
+  font-size: 0.8rem;
+  margin-bottom: 5px;
 }
 
-#bars{
-  margin-left: -10px;
+.meta-grid strong {
+  color: white;
 }
 
-#actorpicture:hover{
-  border: 1px solid white;
+.genres {
+  margin-bottom: 14px;
+  color: white;
 }
 
-#MoviePageRecPoster:hover{
-  border: 4px solid white;
+.description {
+  color: #d1d5db;
+  line-height: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.score-box {
+  display: flex;
+  gap: 14px;
+}
+
+.score-box strong {
+  color: #facc15;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 25px;
+  padding: 35px 20px;
+}
+
+.panel {
+  background: #1f2937;
+  border-radius: 14px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.panel h2 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.empty-text {
+  color: #cbd5e1;
+}
+
+.person-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  background: #111827;
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.person-row:hover {
+  background: #374151;
+}
+
+.person-row img {
+  width: 55px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.person-row p {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.recommendation-card {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  background: #111827;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.recommendation-card:hover {
+  background: #374151;
+}
+
+.recommendation-card img {
+  width: 110px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.recommendation-card h3 {
+  color: white;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.recommendation-card p {
+  color: #d1d5db;
+  font-size: 0.78rem;
+  line-height: 1.25rem;
+  height: 3.75rem;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.recommendation-card span {
+  color: #facc15;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

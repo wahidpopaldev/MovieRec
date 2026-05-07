@@ -1,27 +1,18 @@
 {
-  "name": "groupproject2",
-  "version": "0.1.0",
+  "name": "movierec-portfolio-project",
+  "version": "1.0.0",
   "private": true,
+  "description": "A Vue.js movie discovery web app using the TMDB API. Users can search movies, browse popular and top-rated titles, explore genres, view movie details, cast, crew, recommendations, and save local reviews.",
+  "author": "Wahid Popal",
+  "license": "MIT",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint",
-    "start:server": "nodemon index.js --ignore '../client/'",
-    "start:client": "npm run serve --prefix '../client/'",
-    "dev": "concurrently \"npm run start:server\" \"npm run start:client\""
+    "lint": "vue-cli-service lint"
   },
   "dependencies": {
-    "body-parser": "^1.20.2",
     "core-js": "^3.8.3",
-    "cors": "^2.8.5",
-    "d3": "^7.8.3",
-    "dotenv": "^16.0.3",
-    "express": "^4.18.2",
-    "jquery": "^3.6.4",
-    "mongoose": "^7.0.3",
-    "url": "^0.11.0",
-    "vue": "^3.2.47",
-    "vue-router": "^4.1.6"
+    "vue": "^3.2.47"
   },
   "devDependencies": {
     "@babel/core": "^7.12.16",
@@ -29,10 +20,8 @@
     "@vue/cli-plugin-babel": "~5.0.0",
     "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
-    "concurrently": "^8.0.1",
     "eslint": "^7.32.0",
-    "eslint-plugin-vue": "^8.0.3",
-    "nodemon": "^2.0.22"
+    "eslint-plugin-vue": "^8.0.3"
   },
   "eslintConfig": {
     "root": true,
@@ -53,10 +42,5 @@
     "last 2 versions",
     "not dead",
     "not ie 11"
-  ],
-  "description": "## Project setup ``` npm install ```",
-  "main": "babel.config.js",
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  ]
 }

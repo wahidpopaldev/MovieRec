@@ -1,295 +1,365 @@
 <template>
-  <section id="UpcomingMovie">
-    <section>
-      <div id="underline">
-        <strong id="UpcomingTitle">Discover Movies by Genre</strong>
-        <div><strong>Currently Searching: </strong> {{ currentGenreName }}</div>
-        <div class="field is-horizontal" id="SelectGenre">
-          <div class="field-label">
-            <label class="label">Genres:</label>
+  <section class="genre-page">
+    <div class="container">
+      <div class="page-header">
+        <h1>Discover Movies by Genre</h1>
+        <p>Choose a genre and explore related movies from TMDB.</p>
+      </div>
+
+      <div class="genre-controls">
+        <select v-model="currentGenreID">
+          <option disabled value="">Select a genre</option>
+          <option v-for="genre in genreList" :key="genre.id" :value="genre.id">
+            {{ genre.name }}
+          </option>
+        </select>
+
+        <button @click="searchByGenre">Search</button>
+      </div>
+
+      <p v-if="currentGenreName !== 'None'" class="current-search">
+        Currently searching: {{ currentGenreName }}
+      </p>
+
+      <p v-if="loading" class="status-text">Loading movies...</p>
+      <p v-else-if="errorMessage" class="error-text">{{ errorMessage }}</p>
+
+      <div v-if="showResults && !loading" class="movie-grid">
+        <div
+          v-for="movie in movies"
+          :key="movie.id"
+          class="movie-card"
+          @click="openMovie(movie.id)"
+        >
+          <div class="poster-wrapper">
+            <img :src="getImageUrl(movie.poster_path)" :alt="movie.title" />
+            <div class="rating">{{ formatRating(movie.vote_average) }}</div>
           </div>
-          <div class="field-body">
-            <div class="field">
-              <div class="control">
-                <div class="select">
-                  <select id="location">
-                    <option
-                      v-for="(genre, index) in genreList"
-                      v-bind:key="index"
-                    >
-                      {{ genre.name }}
-                    </option>
-                  </select>
-                </div>
-              </div>
-              <br />
-              <button
-                id="confirmGenre"
-                v-on:click="buttonSelectGenre()"
-                class="button is-danger"
-              >
-                Search
-              </button>
-            </div>
+
+          <div class="movie-info">
+            <h3>{{ movie.title || "Untitled Movie" }}</h3>
+            <p class="date">
+              {{ movie.release_date || "Date unavailable" }}
+              |
+              {{ formatLanguage(movie.original_language) }}
+            </p>
+            <p class="overview">{{ movie.overview || "No overview available." }}</p>
           </div>
         </div>
       </div>
-    </section>
 
-    <section v-if="showResults" id="MovieInfoUpcoming">
-      <div class="columns">
-        <div class="column is-half">
-          <div
-            v-for="(movie, index) in foundMovies"
-            v-bind:key="index"
-            id="UpcomingDivider"
-          >
-            <div id="TitleCutOff">
-              <strong class="movieTitle is-clickable" v-on:click="moreInfo(movie.id)">{{
-                movie.title
-              }}</strong>
-              <p>{{ movie.releaseDate }}&emsp;|&emsp;{{ movie.language }}</p>
-            </div>
-            <div class="columns" id="MovieDisplay">
-              <div class="column is-5" id="testBorder">
-                <img
-                  id="upcomingPoster"
-                  class="is-clickable"
-                  v-on:click="moreInfo(movie.id)"
-                  v-bind:src="movie.poster"
-                />
-              </div>
+      <div v-if="showResults && !loading" class="pagination">
+        <button :disabled="page === 1" @click="loadPage(page - 1)">
+          Previous
+        </button>
 
-              <div class="column is-half">
-                <div><strong>Description: </strong>{{ movie.description }}</div>
-                <div><strong>Genres: </strong> {{ movie.genreList }}</div>
-                <div><strong>Score: </strong>{{ movie.score }}</div>
-                <div><strong>Trend Rating: </strong>{{ movie.popularity }}</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <span>Page {{ page }} of {{ numPages }}</span>
 
-        <div class="column is-half">
-          <div
-            v-for="(movie, index) in foundMovies2"
-            v-bind:key="index"
-            id="UpcomingDivider"
-          >
-            <div id="TitleCutOff">
-              <strong class="movieTitle is-clickable" v-on:click="moreInfo(movie.id)">{{
-                movie.title
-              }}</strong>
-              <p>{{ movie.releaseDate }}&emsp;|&emsp;{{ movie.language }}</p>
-            </div>
-
-            <div class="columns" id="MovieDisplay">
-              <div class="column is-5">
-                <img
-                  id="upcomingPoster"
-                  class="is-clickable"
-                  v-on:click="moreInfo(movie.id)"
-                  v-bind:src="movie.poster"
-                />
-              </div>
-
-              <div class="column is-half">
-                <div><strong>Description: </strong>{{ movie.description }}</div>
-                <div><strong>Genres: </strong> {{ movie.genreList }}</div>
-                <div><strong>Score: </strong>{{ movie.score }}</div>
-                <div><strong>Trend Rating: </strong>{{ movie.popularity }}</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <button :disabled="page === numPages" @click="loadPage(page + 1)">
+          Next
+        </button>
       </div>
-    </section>
-
-    <table id="page-selector" class="table">
-        <td v-if="numPages > 0" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[0] }}</td>
-        <td v-if="page > 3" class="is-unselectable">...</td>
-        <td v-if="numPages > 1" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[1] }}</td>
-        <td v-if="numPages > 2" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[2] }}</td>
-        <td v-if="numPages > 3" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[3] }}</td>
-        <td v-if="page < numPages-2" class="is-unselectable">...</td>
-        <td v-if="numPages > 4" class="is-clickable is-unselectable" v-on:click="loadPage($event.target.innerHTML)">{{ pages[4] }}</td>
-    </table> 
+    </div>
   </section>
 </template>
 
-
 <script>
-import $ from "jquery";
-
 export default {
   name: "GenresPage",
+
   data() {
     return {
       genreList: [],
       currentGenreName: "None",
-      currentGenreID: 0,
+      currentGenreID: "",
       showResults: false,
-      foundMovies: [],
-      foundMovies2: [],
-      page: '1',
+      movies: [],
+      page: 1,
       numPages: 0,
-      pages: [1, 2, 3, 4, 5]
+      loading: false,
+      errorMessage: "",
+      apiKey: "b9dfda1d995db256a3b3ae948d044866",
     };
   },
-  async mounted() {
-    const res2 = await fetch(
-      "https://api.themoviedb.org/3/genre/movie/list?api_key=b9dfda1d995db256a3b3ae948d044866&language=en-US"
-    );
-    const genreInfo = await res2.json();
-    this.genreList = genreInfo.genres;
+
+  mounted() {
+    this.loadGenres();
   },
+
   methods: {
-    loadPage(newPage) {
-        if(newPage === this.page)
-            return;
+    // Loads the genre dropdown once when the page opens.
+    async loadGenres() {
+      try {
+        const res = await fetch(
+          `https://api.themoviedb.org/3/genre/movie/list?api_key=${this.apiKey}&language=en-US`
+        );
 
-        if(newPage < 4)
-            this.pages = [1, 2, 3, 4, this.numPages];
-        else if(newPage > this.numPages-3)
-            this.pages = [1, this.numPages-3, this.numPages-2, this.numPages-1, this.numPages]
-        else
-            this.pages = [1, newPage-1, newPage, Number(newPage)+1, this.numPages];
-
-        this.page = newPage;
-        this.loadRelatedMovies();
-        window.scrollTo(0, 0);
-    },
-
-    updateSelectedPage() {
-        $('.selected-page').removeClass('selected-page').addClass('is-clickable');
-
-        let cells = $('#page-selector').children();
-        for(let i=0; i<cells.length; i++) {
-            let cell = $(cells[i]);
-            if(parseInt(cell.html()) == this.page) {
-                cell.removeClass('is-clickable').addClass('selected-page');
-                break;
-            }
+        if (!res.ok) {
+          throw new Error("Could not load genres.");
         }
+
+        const data = await res.json();
+        this.genreList = data.genres || [];
+      } catch (error) {
+        console.error(error);
+        this.errorMessage = "Something went wrong while loading genres.";
+      }
     },
 
-    buttonSelectGenre() {
-      this.currentGenreName = $("#location").val();
-      let genreInfo = this.genreList.filter(
-        (genre) => genre.name === this.currentGenreName
+    // Starts a fresh genre search from page 1.
+    searchByGenre() {
+      if (!this.currentGenreID) return;
+
+      const selectedGenre = this.genreList.find(
+        (genre) => genre.id === this.currentGenreID
       );
-      this.currentGenreID = genreInfo[0].id;
-      this.loadRelatedMovies();
-      this.showResults = true;
+
+      this.currentGenreName = selectedGenre?.name || "Selected Genre";
       this.page = 1;
+      this.loadRelatedMovies();
     },
 
-    moreInfo(movieID) {
-      this.$emit("selected", movieID);
-    },
-
+    // Loads movies that belong to the selected genre.
     async loadRelatedMovies() {
-      fetch("https://api.themoviedb.org/3/discover/movie?" +
-            "api_key=b9dfda1d995db256a3b3ae948d044866" +
-            `&with_genres=${this.currentGenreID}` +
-            `&page=${this.page}`)
-        .then ((resp)  => resp.json())
-        .then ((data)  => this.displayMovies(data))
-        .then (()      => this.updateSelectedPage())
-        .catch((error) => console.log(error)
-      );
+      this.loading = true;
+      this.errorMessage = "";
+
+      try {
+        const res = await fetch(
+          `https://api.themoviedb.org/3/discover/movie?api_key=${this.apiKey}&with_genres=${this.currentGenreID}&page=${this.page}`
+        );
+
+        if (!res.ok) {
+          throw new Error("Could not load movies for this genre.");
+        }
+
+        const data = await res.json();
+
+        this.movies = data.results || [];
+        this.numPages = Math.min(data.total_pages || 0, 500);
+        this.showResults = true;
+      } catch (error) {
+        console.error(error);
+        this.movies = [];
+        this.errorMessage = "Something went wrong while loading movies.";
+      } finally {
+        this.loading = false;
+      }
     },
 
-    displayMovies(data) {
-      this.foundMovies = [];
-      this.foundMovies2 = [];
-      this.numPages = Math.min(500, data.total_pages);
-      this.pages[4] = this.numPages;
+    // Moves between result pages for the selected genre.
+    loadPage(newPage) {
+      if (newPage < 1 || newPage > this.numPages) return;
 
-      for (let i = 0; i < 10; i++) {
-        this.foundMovies.push({
-          id: data.results[i].id,
-          title: data.results[i].title,
-          language: data.results[i].original_language,
-          description: data.results[i].overview,
-          genre_id: data.results[i].genre_ids,
-          genreList: [],
-          releaseDate: data.results[i].release_date,
-          score: data.results[i].vote_average,
-          popularity: data.results[i].popularity,
-          poster:
-            "https://image.tmdb.org/t/p/original/" +
-            data.results[i].poster_path,
-        });
+      this.page = newPage;
+      this.loadRelatedMovies();
+      window.scrollTo(0, 0);
+    },
 
-        for (let j = 0; j < this.foundMovies[i].genre_id.length; j++) {
-          let genreName = this.genreList.filter(
-            (genre) => this.foundMovies[i].genre_id[j] === genre.id
-          );
-
-          if (j == this.foundMovies[i].genre_id.length - 1) {
-            this.foundMovies[i].genreList += genreName[0].name;
-          } else {
-            this.foundMovies[i].genreList += genreName[0].name + ", ";
-          }
-        }
+    // Builds the movie poster URL with a fallback image.
+    getImageUrl(path) {
+      if (!path) {
+        return "https://via.placeholder.com/500x750?text=No+Poster";
       }
 
-      for (let i = 10; i < 20; i++) {
-        this.foundMovies2.push({
-          id: data.results[i].id,
-          title: data.results[i].title,
-          language: data.results[i].original_language,
-          description: data.results[i].overview,
-          genre_id: data.results[i].genre_ids,
-          genreList: [],
-          releaseDate: data.results[i].release_date,
-          score: data.results[i].vote_average,
-          popularity: data.results[i].popularity,
-          poster:
-            "https://image.tmdb.org/t/p/original/" +
-            data.results[i].poster_path,
-        });
+      return `https://image.tmdb.org/t/p/w500${path}`;
+    },
 
-        for (let j = 0; j < this.foundMovies2[i - 10].genre_id.length; j++) {
-          let genreName = this.genreList.filter(
-            (genre) => this.foundMovies2[i - 10].genre_id[j] === genre.id
-          );
+    // Keeps ratings consistent across the app.
+    formatRating(rating) {
+      return Number(rating || 0).toFixed(1);
+    },
 
-          if (j == this.foundMovies2[i - 10].genre_id.length - 1) {
-            this.foundMovies2[i - 10].genreList += genreName[0].name;
-          } else {
-            this.foundMovies2[i - 10].genreList += genreName[0].name + ", ";
-          }
-        }
-      }
+    // Formats language codes like "en" into "EN".
+    formatLanguage(language) {
+      return language ? language.toUpperCase() : "N/A";
+    },
+
+    // Sends the movie ID to App.vue so the details page can open.
+    openMovie(movieID) {
+      this.$emit("selected", movieID);
     },
   },
 };
 </script>
 
-<style>
-#SelectGenre {
-  margin-top: 20px;
-  margin-left: -205px;
-  margin-bottom: 20px;
+<style scoped>
+.genre-page {
+  background: #303030;
+  min-height: 100vh;
+  padding: 50px 20px;
 }
 
-table tr td {
-  padding: 10px;
-  border: 2px solid black;
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
 }
 
-td:hover {
-  background-color: #f2f2f2;
+.page-header {
+  margin-bottom: 24px;
 }
 
-#page-selector {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.selected-page {
+.page-header h1 {
+  color: white;
+  font-size: 1.8rem;
   font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.page-header p,
+.current-search {
+  color: #cbd5e1;
+  margin: 0 0 24px 0;
+}
+
+.genre-controls {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.genre-controls select {
+  width: 240px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  background: white;
+}
+
+.genre-controls button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.genre-controls button:hover {
+  background: #dc2626;
+}
+
+.status-text {
+  color: #cbd5e1;
+}
+
+.error-text {
+  color: #fca5a5;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 25px;
+}
+
+.movie-card {
+  background: #1f2937;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+}
+
+.poster-wrapper {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.rating {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+
+.movie-info {
+  padding: 12px 14px 14px;
+  color: white;
+  height: 150px;
+}
+
+.movie-info h3 {
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1.15rem;
+  height: 2.3rem;
+  overflow: hidden;
+  margin: 0 0 5px 0;
+}
+
+.date {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  margin: 0 0 6px 0;
+}
+
+.overview {
+  color: #d1d5db;
+  font-size: 0.78rem;
+  line-height: 1.25rem;
+  height: 3.75rem;
+  overflow: hidden;
+  margin: 0;
+}
+
+.pagination {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  color: white;
+}
+
+.pagination button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .genre-page {
+    padding: 35px 15px;
+  }
+
+  .genre-controls {
+    flex-direction: column;
+  }
+
+  .genre-controls select,
+  .genre-controls button {
+    width: 100%;
+  }
 }
 </style>

@@ -1,22 +1,136 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src= 
-    "https://d3js.org/d3.v6.min.js"> 
-    </script>
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <meta charset="utf-8" />
+
+    <!-- Responsive layout for phones/tablets -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <!-- Portfolio title -->
+    <title>MovieRec | Movie Discovery App</title>
+
+    <!-- SEO description -->
+    <meta
+      name="description"
+      content="MovieRec is a modern movie discovery web application built with Vue.js and the TMDB API."
+    />
+
+    <!-- Browser color -->
+    <meta name="theme-color" content="#111827" />
+
+    <!-- Google Font -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bulma CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico" />
+
+    <style>
+      /* Global website styling */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #303030;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* Smooth selection color */
+      ::selection {
+        background: #3b82f6;
+        color: white;
+      }
+
+      /* Better scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #111827;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #2563eb;
+      }
+
+      /* Removes ugly blue tap highlight on mobile */
+      a,
+      button,
+      input,
+      textarea {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Makes images smoother */
+      img {
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      /* Small fade animation when page loads */
+      #app {
+        animation: fadeIn 0.4s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
   </head>
+
   <body>
     <noscript>
-      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+      <strong>
+        This application requires JavaScript to run properly.
+      </strong>
     </noscript>
+
+    <!-- Vue app mounts here -->
     <div id="app"></div>
-    <!-- built files will be auto injected -->
   </body>
 </html>

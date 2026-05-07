@@ -1,11 +1,8 @@
 Group Members
 Name - Student ID - Github Name
-Wahid Popal - 100780969 - Wahid-Popal
-Andre Alix - 100787216 - PotatoTimz
-Okeke Ebubechukwu - 100784002 - ebube52
-Mitch Nolte - 100784218 - mitchnolte
-David Dickson - 100784459 - David-A-DavidD
-Lirusan Rajkumar - 100703185 - lirusanrajkumar
-
-https://github.com/PotatoTimz/WebDevelopmentGroupProject
-please email me andre.alix@ontariotechu.net if you would like access to the repository
+Wahid Popal - 100780969
+Andre Alix - 100787216
+Okeke Ebubechukwu - 100784002
+Mitch Nolte - 100784218
+David Dickson - 100784459
+Lirusan Rajkumar - 100703185

@@ -1,208 +1,246 @@
 <template>
-    <div class="has-text-white has-background-dark">
-        <br><text id="welcome">Your Profile</text><br>
-        <br><br>
-    </div>
-    <div class="container is-fluid ">
-        <div class="columns is-multiline">
-            <div id="information">
-            <h1><strong id="information_header">Personal Information</strong></h1><br>
-                <div v-if="!editingName">
-                    <strong>Name:</strong> {{ fullName }}
-                    <button id="edit_button" class="mr-5 button is-small is-dark is-outlined" @click="startEditing('name')">Edit</button>
-                </div>
-                <div class="field is-horizontal" v-if="editingName">
-                    <label id="info_labels" class="has-text-weight-bold" for="fullName">Name:</label>
-                    <input class="input is-dark" type="text" placeholder="Name" id="fullName" v-model="fullNameEdit" />
-                    <button id="save_button" class="button is-small is-info" @click="saveProfile('name')">Save</button>
-                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('name')">Cancel</button>
-                </div><br>
-                <div v-if="!editingEmail">
-                    <strong>Email:</strong> {{ email }}
-                    <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('email')">Edit</button>
-                </div>
-                <div class="field is-horizontal" v-if="editingEmail">
-                    <label id="info_labels" class="has-text-weight-bold" for="email">Email:</label>
-                    <input class="input is-dark" type="email" placeholder="Email" id="email" v-model="emailEdit" />
-                    <button id="save_button" class="button is-small is-info" @click="saveProfile('email')">Save</button>
-                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('email')">Cancel</button>
-                </div><br>
-                <div v-if="!editingPhone">
-                    <strong>Phone:</strong> {{ phone }}
-                    <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('phone')">Edit</button>
-                </div>
-                <div class="field is-horizontal" v-if="editingPhone">
-                    <label id="info_labels" class="has-text-weight-bold" for="phone">Phone:</label>
-                    <input class="input is-dark" type="tel" placeholder="Phone" id="phone" v-model="phoneEdit" />
-                    <button id="save_button" class="button is-small is-info" @click="saveProfile('phone')">Save</button>
-                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('phone')">Cancel</button>
-                </div><br>
-                <div v-if="!editingAddress">
-                    <strong>City:</strong> {{ address }}
-                    <button id="edit_button" class="button is-small is-dark is-outlined" @click="startEditing('address')">Edit</button>
-                </div>
-                <div class="field is-horizontal" v-if="editingAddress">
-                    <label id="info_labels" class="has-text-weight-bold" for="address">City:</label>
-                    <textarea class="input is-dark" placeholder="City" id="address" v-model="addressEdit"></textarea>
-                    <button id="save_button" class="button is-small is-info" @click="saveProfile('address')">Save</button>
-                    <button id="cancel_button" class="button is-small is-dark is-outlined" @click="cancelEditing('address')">Cancel</button>
-                </div>
-        
-            </div>
-        </div>
-    </div>
-    
+  <section class="profile-page">
+    <div class="container">
+      <div class="page-header">
+        <h1>My Profile</h1>
+        <p>View your profile information and personal movie list.</p>
+      </div>
 
-    
-    <h1><strong class="has-text-info" id="movie_list_header">My Movie List ❤</strong></h1><br>
-    <div class="container is-fluid has-background-dark">
-        <div class="columns is-multiline">
-            <div v-for="(movie, index) in movieList" v-bind:key="index" id="movie_list">
-                <img class="is-clickable" v-bind:src="movie.poster" v-on:click="moreInfo(movie.id)" id="poster">
-            </div>
-        </div>
-    </div>
-     
+      <div class="profile-card">
+        <h2>Profile Information</h2>
 
-    
-  </template>
-  
-  <script>
-  export default {
-    name: 'ProfilePage',
-    data() {
-        return {
-            userName: 'Demo',
-            fullName: 'Demo',
-            fullNameEdit: '',
-            editingName: false,
-            email: 'demo@gmail.com',
-            emailEdit: '',
-            editingEmail: false,
-            phone: '905-123-1234',
-            phoneEdit: '',
-            editingPhone: false,
-            address: 'Oshawa, ON',
-            addressEdit: '',
-            editingAddress: false,
-            movieList: [],
-            title: ""
+        <div class="info-grid">
+          <div>
+            <span>Name</span>
+            <strong>{{ fullName }}</strong>
+          </div>
+
+          <div>
+            <span>Email</span>
+            <strong>{{ email }}</strong>
+          </div>
+
+          <div>
+            <span>City</span>
+            <strong>{{ address }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="watchlist-header">
+        <h2>My Movie List ❤</h2>
+        <p>A sample watchlist built from trending movies.</p>
+      </div>
+
+      <p v-if="loading" class="status-text">Loading your movie list...</p>
+      <p v-else-if="errorMessage" class="error-text">{{ errorMessage }}</p>
+
+      <div v-else class="movie-grid">
+        <div
+          v-for="movie in movieList"
+          :key="movie.id"
+          class="movie-card"
+          @click="openMovie(movie.id)"
+        >
+          <div class="poster-wrapper">
+            <img :src="movie.poster" :alt="movie.title" />
+          </div>
+
+          <div class="movie-info">
+            <h3>{{ movie.title }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+export default {
+  name: "ProfilePage",
+
+  data() {
+    return {
+      // Demo profile data. In a future version, this could come from login/authentication.
+      fullName: "Demo User",
+      email: "demo@gmail.com",
+      address: "Oshawa, ON",
+
+      movieList: [],
+      loading: true,
+      errorMessage: "",
+      apiKey: "b9dfda1d995db256a3b3ae948d044866",
+    };
+  },
+
+  mounted() {
+    this.loadMovieList();
+  },
+
+  methods: {
+    // Loads a sample watchlist from trending movies so the profile page has real content.
+    async loadMovieList() {
+      try {
+        const res = await fetch(
+          `https://api.themoviedb.org/3/trending/all/day?api_key=${this.apiKey}`
+        );
+
+        if (!res.ok) {
+          throw new Error("Could not load profile movie list.");
         }
+
+        const data = await res.json();
+
+        this.movieList = data.results.slice(0, 10).map((movie) => ({
+          id: movie.id,
+          title: movie.title || movie.name || "Untitled Movie",
+          poster: movie.poster_path
+            ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+            : "https://via.placeholder.com/500x750?text=No+Poster",
+        }));
+      } catch (error) {
+        console.error(error);
+        this.errorMessage = "Something went wrong while loading your movie list.";
+      } finally {
+        this.loading = false;
+      }
     },
-    async mounted(){
-            const res = await fetch("https://api.themoviedb.org/3/trending/all/day?api_key=b9dfda1d995db256a3b3ae948d044866")
-            const movieInfo = await res.json();
-            console.log(movieInfo.results[0].title);
-            this.title = movieInfo.results[0].title;
-    
-            console.log(this.title);
-            for(let i = 0; i < 10; i++){
-                this.movieList.push({id:movieInfo.results[i].id, title: movieInfo.results[i].title, poster: "https://image.tmdb.org/t/p/original/"+movieInfo.results[i].poster_path});
-            }
-        },
-    methods: {
-        startEditing(field) {
-            if (field === 'name') {
-                this.fullNameEdit = this.fullName;
-                this.editingName = true;
-            } else if (field === 'email') {
-                this.emailEdit = this.email;
-                this.editingEmail = true;
-            } else if (field === 'phone') {
-                this.phoneEdit = this.phone;
-                this.editingPhone = true;
-            } else if (field === 'address') {
-                this.addressEdit = this.address;
-                this.editingAddress = true;
-            }
-        },
-        saveProfile(field) {
-            if (field === 'name') {
-                this.fullName = this.fullNameEdit;
-                this.editingName = false;
-            } else if (field === 'email') {
-                this.email = this.emailEdit;
-                this.editingEmail = false;
-            } else if (field === 'phone') {
-                this.phone = this.phoneEdit;
-                this.editingPhone = false;
-            } else if (field === 'address') {
-                this.address = this.addressEdit;
-                this.editingAddress = false;
-            }
-        },
-        cancelEditing(field) {
-            if (field === 'name') {
-                this.editingName = false;
-            } else if (field === 'email') {
-                this.editingEmail = false;
-            } else if (field === 'phone') {
-                this.editingPhone = false;
-            } else if (field === 'address') {
-                this.editingAddress = false;
-            }
-        },
-        moreInfo(movieID){
-                this.$emit("selected", movieID);
-            }
-    }
-  };
-  </script>
-  
-  <style>
 
-    #welcome{
-        font-size: 40px;
-        margin: 4rem;
-        }
-    #message{
-        font-size: 30px;
-        margin: 4rem;
-    }
-    #information_header{
-        font-size: 30px;
-    }
-    #information{
-        font-size: 20px;
-        margin-top: 4rem;
-        margin-left: 3rem;
-        margin-bottom: 5rem;
-    }
-    #edit_button{
-        margin-right: 10rem;
-    }
-    #save_button{
-        margin-left: 5rem;
-    }
-    #cancel_button{
-        
-        margin-left: 1rem;
-    }
-    #info_labels{
-        margin-right: 1rem;
-    }
-    #movie_list_header{
-        margin-top: 10rem;
-        margin-left: 4rem;
-        font-size: 30px;
-    }
-    #movie_list{
-        margin-left: 3rem;
-        margin-right: 4rem;
-        margin-bottom: 4rem;
-        margin-top: 4rem;
-    }
-    #poster_border{
-        margin-right: 4rem;
-    }
-    #poster{
-        height: 20rem;
-        width: 15rem;
-        border: 4px solid rgb(50, 134, 230);
-    }
-    #poster:hover{
-        border: 4px solid rgb(255, 255, 255);
-    }
+    // Sends the selected movie ID to App.vue so the full movie details page opens.
+    openMovie(movieID) {
+      this.$emit("selected", movieID);
+    },
+  },
+};
+</script>
 
-  </style>
-  
+<style scoped>
+.profile-page {
+  background: #303030;
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.page-header p,
+.watchlist-header p {
+  color: #cbd5e1;
+  margin: 0 0 30px 0;
+}
+
+.profile-card {
+  background: #1f2937;
+  border-radius: 14px;
+  padding: 24px;
+  color: white;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.profile-card h2,
+.watchlist-header h2 {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.info-grid div {
+  background: #111827;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.info-grid span {
+  display: block;
+  color: #93c5fd;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.info-grid strong {
+  color: white;
+}
+
+.status-text {
+  color: #cbd5e1;
+}
+
+.error-text {
+  color: #fca5a5;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 25px;
+}
+
+.movie-card {
+  background: #1f2937;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+}
+
+.poster-wrapper {
+  height: 310px;
+  overflow: hidden;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.movie-info {
+  padding: 12px 14px;
+  color: white;
+  height: 70px;
+}
+
+.movie-info h3 {
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1.15rem;
+  height: 2.3rem;
+  overflow: hidden;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    padding: 35px 15px;
+  }
+}
+</style>

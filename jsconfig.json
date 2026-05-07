@@ -1,19 +1,20 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "esnext",
     "module": "esnext",
     "baseUrl": "./",
-    "moduleResolution": "node",
+
+    // Allows cleaner imports like "@/components/MoviePage.vue"
     "paths": {
       "@/*": [
         "src/*"
       ]
-    },
-    "lib": [
-      "esnext",
-      "dom",
-      "dom.iterable",
-      "scripthost"
-    ]
-  }
+    }
+  },
+
+  // Include all Vue and JavaScript files inside src
+  "include": [
+    "src/**/*.js",
+    "src/**/*.vue"
+  ]
 }

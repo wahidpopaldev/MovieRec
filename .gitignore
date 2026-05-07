@@ -1,23 +1,31 @@
+# macOS system files
 .DS_Store
-node_modules
+
+# Dependency folders
+node_modules/
+
+# Production build folder
 /dist
 
-
-# local env files
+# Local environment files
 .env.local
 .env.*.local
 
-# Log files
+# Debug log files
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Editor directories and files
-.idea
-.vscode
+# IDE and editor files
+.idea/
+.vscode/
+
+# Visual Studio files
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
+
+# Temporary editor swap files
 *.sw?

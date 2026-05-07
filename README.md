@@ -36,12 +36,19 @@ This project was built with:
 
 ---
 
+# 🎥 Demo Video
+
+Watch the demo here:  
+https://youtu.be/ij1wGNIVuCk
+
+---
+
 # 🚀 Getting Started
 
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/MovieRec.git
+git clone https://github.com/wahidpopaldev/MovieRec.git
 ```
 
 ---

@@ -72,7 +72,7 @@ export default {
       poster: "",
       backdropImages: [],
       loading: true,
-      apiKey: "b9dfda1d995db256a3b3ae948d044866",
+      apiKey: process.env.VUE_APP_TMDB_API_KEY,
     };
   },
 

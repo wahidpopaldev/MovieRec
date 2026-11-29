@@ -23,6 +23,22 @@ This project started as a group assignment and was later redesigned, cleaned up,
 
 ---
 
+# 📸 Screenshots
+
+| Home | Popular Movies |
+| --- | --- |
+| ![Home](screenshots/Home.png) | ![Popular Movies](screenshots/Popular%20Movies.png) |
+
+| Search | Discover by Genre |
+| --- | --- |
+| ![Search](screenshots/Search.png) | ![Discover by Genres](screenshots/Discover%20by%20Genres.png) |
+
+| Highest Rated | Reviews |
+| --- | --- |
+| ![Highest Rated](screenshots/Highest%20Rated.png) | ![Reviews](screenshots/Reviews.png) |
+
+---
+
 # 🛠 Technologies Used
 
 This project was built with:
@@ -71,7 +87,19 @@ This will install all required node modules for the project.
 
 ---
 
-## 4. Start the development server
+## 4. Add your TMDB API key
+
+Get a free API key from [TMDB](https://www.themoviedb.org/settings/api), then create a `.env.local` file from the template:
+
+```bash
+cp .env.example .env.local
+```
+
+Open `.env.local` and replace `your_tmdb_api_key_here` with your key. The file is ignored by Git, so your key never gets uploaded.
+
+---
+
+## 5. Start the development server
 
 ```bash
 npm run serve
@@ -79,7 +107,7 @@ npm run serve
 
 ---
 
-## 5. Open the application in your browser
+## 6. Open the application in your browser
 
 ```bash
 http://localhost:8080
@@ -134,6 +162,12 @@ Some ideas for future updates include:
 This project was mainly created to improve frontend development skills and gain more experience working with APIs, Vue.js components, state handling, responsive layouts, and UI/UX improvements.
 
 It also serves as a portfolio project to showcase practical web development skills and the ability to refactor and polish an existing application into a more professional product.
+
+---
+
+# 👥 Credits
+
+MovieRec began as a team project at Ontario Tech University with Andre Alix, Okeke Ebubechukwu, Mitch Nolte, David Dickson and Lirusan Rajkumar. I later redesigned, refactored and polished it into the version in this repository.
 
 ---
 

@@ -1,8 +1,8 @@
-Group Members
-Name - Student ID - Github Name
-Wahid Popal - 100780969
-Andre Alix - 100787216
-Okeke Ebubechukwu - 100784002
-Mitch Nolte - 100784218
-David Dickson - 100784459
-Lirusan Rajkumar - 100703185
+Group Members (original team project, Ontario Tech University)
+
+Wahid Popal
+Andre Alix
+Okeke Ebubechukwu
+Mitch Nolte
+David Dickson
+Lirusan Rajkumar
